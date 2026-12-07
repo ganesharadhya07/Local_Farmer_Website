@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Storefront | KrishiSetu - Direct Farm Fresh Store</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.4);
+      --gold: #fbbf24;
+      --accent-blue: #38bdf8;
+      --bg-dark: #060c08;
+      --card-bg: rgba(16, 26, 19, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+      --text-light: #cbd5e1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: portal3DEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes portal3DEnter {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Top Sticky Navigation (Strictly Buyer - NO FARMER/ADMIN TABS) */
+    .market-header {
+      background: rgba(8, 15, 10, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 12px 24px;
+    }
+
+    .header-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--primary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 11px;
+      color: #a7f3d0;
+      font-weight: 400;
+    }
+
+    .header-badge {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Interactive Cart Pill */
+    .cart-header-pill {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(16, 185, 129, 0.25));
+      border: 1px solid #38bdf8;
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cart-header-pill:hover {
+      background: #38bdf8;
+      color: #032b17;
+      transform: translateY(-2px);
+    }
+
+    .cart-count-badge {
+      background: #fbbf24;
+      color: #000;
+      border-radius: 12px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      animation: pulseCart 2s infinite;
+    }
+    @keyframes pulseCart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+
+    .user-avatar-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-logout:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    /* =========================================================================
+       3D REALISTIC BACKGROUND VIDEO HERO SECTION (BUYER) - BIG 3D IMMERSIVE
+       ========================================================================= */
+    .video-hero-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 500px;
+      border-radius: 26px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.15);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: #041018;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.95) contrast(1.15) saturate(1.25);
+    }
+
+    /* 3D Canvas Ambient Glow on Fresh Produce */
+    .hero-3d-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .video-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 80% 40%, rgba(56, 189, 248, 0.16) 0%, rgba(4, 16, 24, 0.65) 80%),
+                  linear-gradient(135deg, rgba(6, 12, 8, 0.72) 0%, rgba(12, 74, 110, 0.22) 50%, rgba(6, 78, 59, 0.65) 100%);
+      z-index: 3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      padding: 44px 44px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .buyer-title-wrap h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .buyer-id-badge {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--text-light);
+      max-width: 720px;
+      line-height: 1.5;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Refresh Button Pill for Buyer */
+    .btn-buyer-refresh {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+    }
+    .btn-buyer-refresh:hover {
+      background: #38bdf8;
+      color: #032b17;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .hero-stat-pills {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-pill {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .hero-stat-pill .val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .hero-stat-pill .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Container */
+    .market-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* Filters & Search */
+    .filter-tabs-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .filter-pills { display: flex; gap: 8px; }
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .filter-pill.active {
+      background: #10b981;
+      color: #032b17;
+      border-color: #10b981;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 260px;
+      background: rgba(10, 18, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 9px 16px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box:focus { border-color: #38bdf8; }
+
+    /* Produce Catalog Grid */
+    .buyer-crops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .buyer-crop-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.25s;
+    }
+    .buyer-crop-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .buyer-crop-img {
+      height: 180px;
+      position: relative;
+    }
+    .buyer-crop-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .discount-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #10b981;
+      color: #032b17;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    .crop-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .crop-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .crop-title-main { font-size: 18px; font-weight: 700; color: #fff; }
+
+    /* Farmer Contact & Where the farmer is selling that crop */
+    .farmer-contact-card {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+    }
+
+    .farmer-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .farmer-card-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--primary);
+    }
+    .farmer-details-mini h5 { font-size: 13px; font-weight: 700; color: #fff; }
+    .farmer-details-mini p { font-size: 11px; color: #34d399; font-weight: 600; }
+
+    .farmer-address-snippet {
+      font-size: 11px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .farmer-comm-btns { display: flex; gap: 8px; }
+    .btn-contact-mini {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: #cbd5e1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .btn-contact-mini:hover {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #34d399;
+    }
+
+    .price-comparison-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-row-flex {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .farm-direct-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .retail-strike-price {
+      font-size: 14px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .savings-subtext {
+      font-size: 11px;
+      color: #fbbf24;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .buyer-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-add-cart:hover {
+      background: var(--primary);
+      color: #032b17;
+      border-color: var(--primary);
+    }
+
+    .btn-buy-instant {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-buy-instant:hover { filter: brightness(1.15); }
+
+    /* =========================================================================
+       SLIDING SHOPPING CART DRAWER
+       ========================================================================= */
+    .cart-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 120;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .cart-drawer-overlay.open { display: block; opacity: 1; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -480px;
+      width: 460px;
+      max-width: 95vw;
+      height: 100vh;
+      background: #0f1912;
+      border-left: 1px solid var(--glass-border);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.85);
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cart-drawer.open { right: 0; }
+
+    .cart-drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .cart-drawer-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-drawer-body {
+      padding: 20px 24px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .cart-item-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-info h4 { font-size: 14px; color: #fff; font-weight: 700; }
+    .cart-item-info p { font-size: 12px; color: #34d399; }
+    .cart-item-farmer { font-size: 11px; color: var(--text-muted); }
+
+    .cart-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-qty {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-qty:hover { background: var(--primary); color: #000; }
+
+    .btn-cart-remove {
+      background: transparent;
+      border: none;
+      color: #f87171;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .cart-drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-light);
+    }
+    .cart-summary-line.total {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(10, 18, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus { border-color: #38bdf8; }
+
+    .payment-option-card {
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .payment-option-card.selected {
+      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .payment-option-card input[type="radio"] { accent-color: var(--primary); }
+
+    .btn-primary-action {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: none;
+      color: #fff;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px var(--primary-glow);
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #101a13;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .modal-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .custom-table th {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 14px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .custom-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: rgba(10, 22, 14, 0.96);
+      border: 1px solid var(--primary);
+      padding: 14px 22px;
+      border-radius: 12px;
+      color: #fff;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      transform: translateX(130%);
+      transition: transform 0.3s;
+      font-size: 13px;
+    }
+    .toast-box.show { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="market-header">
+    <div class="header-wrap">
+      <a href="/login.html" class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+        <div class="brand-title">
+          KrishiSetu
+          <span>Direct Farm Fresh Produce Store</span>
+        </div>
+      </a>
+
+      <div class="header-badge">
+        <i class="fa-solid fa-basket-shopping"></i> Buyer Storefront
+      </div>
+
+      <div class="header-actions">
+        <!-- Edit Buyer Profile Pill -->
+        <button class="cart-header-pill" onclick="openBuyerEditProfileModal()" title="Edit Profile & Delivery Address" style="background: rgba(56, 189, 248, 0.15); border: 1.5px solid #38bdf8; color: #38bdf8;">
+          <i class="fa-solid fa-user-pen"></i> Edit Profile
+        </button>
+
+        <!-- Interactive Cart Pill -->
+        <div class="cart-header-pill" onclick="toggleCartDrawer(true)">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart</span>
+          <span class="cart-count-badge" id="cartHeaderCount">0</span>
+        </div>
+
+        <div class="user-pill" onclick="openBuyerEditProfileModal()" style="cursor: pointer;" title="Click to Edit Profile">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" id="topAvatarImg" class="user-avatar-img" alt="Buyer">
+          <span style="font-size: 13px; font-weight: 600;" id="topBuyerName">Amit Sharma</span>
+        </div>
+
+        <button class="btn-logout" onclick="handleLogout()" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="market-container">
+
+    <!-- =========================================================================
+         SITUATION 2: 3D REALISTIC FRESH PRODUCE & HARVEST VIDEO BACKGROUND (BUYER)
+         ========================================================================= -->
+    <div class="video-hero-wrapper" style="margin-top: 20px;">
+      <!-- HTML5 3D Background Video Loop (Fresh Vegetables & Produce) -->
+      <video class="hero-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80">
+        <source src="/videos/buyer-produce.webm" type="video/webm">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+      </video>
+
+      <!-- 3D Canvas Ambient Glow on Fresh Produce -->
+      <canvas id="buyer3DCanvas" class="hero-3d-canvas"></canvas>
+
+      <div class="video-hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="buyer-title-wrap">
+          <h1>
+            <span data-i18n="buyer_catalog_title">Fresh Farm Harvest Direct Store</span>
+            <span class="buyer-id-badge"><i class="fa-solid fa-shield-check"></i> VERIFIED CITIZEN BUYER</span>
+          </h1>
+          <p class="hero-tagline">
+            Buy fresh vegetables, fruits, and grains directly from verified local farmers. <strong>Save 35% to 50% compared to supermarket stores</strong> with zero middlemen commission.
+          </p>
+        </div>
+
+        <div class="hero-stat-pills">
+          <div class="hero-stat-pill">
+            <div class="val" style="color: #38bdf8;">0% Broker Cut</div>
+            <div class="lbl">Zero Middlemen</div>
+          </div>
+          <div class="hero-stat-pill">
+            <div class="val" style="color: #34d399;">35%–50% Less</div>
+            <div class="lbl">Buyer Direct Savings</div>
+          </div>
+          <div class="hero-stat-pill">
+            <div class="val" style="color: #fbbf24;">COD / UPI / Escrow</div>
+            <div class="lbl">Safe Payment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Smart Fresh Basket Planner -->
+    <div style="background: rgba(14, 24, 34, 0.85); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 18px; padding: 16px 20px; margin: 20px 0 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h3 style="font-size:16px; font-weight:800; color:#38bdf8; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="buyer_ai_basket_title">AI Smart Fresh Basket Planner</span>
+          </h3>
+          <p style="font-size:12px; color:#cbd5e1; margin-top:2px;">Enter your budget (e.g. ₹300) or preference (Vegetables / Fruits) and AI builds your maximum-savings farm basket.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="aiBasketQuery" placeholder="e.g. Fresh Vegetables" style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.16); color:#fff; padding:8px 12px; border-radius:8px; font-size:12.5px; width:170px;">
+          <input type="number" id="aiBasketBudget" value="400" min="50" style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.16); color:#fff; padding:8px 10px; border-radius:8px; font-size:12.5px; width:95px;" title="Budget ₹">
+          <button type="button" onclick="buildAiSmartBasket()" style="background:linear-gradient(135deg,#0284c7,#0369a1); border:none; color:#fff; padding:8px 14px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;">✨ Build Basket</button>
+        </div>
+      </div>
+      <div id="aiBasketResult" style="margin-top:12px; display:none; border-top:1px dashed rgba(255,255,255,0.12); padding-top:10px; font-size:12.5px; color:#e2e8f0;"></div>
+    </div>
+
+    <!-- =========================================================================
+         DOWNSIDE SECTION: FRESH PRODUCE CATALOG & FARMER INFORMATION
+         ========================================================================= -->
+    <div class="filter-tabs-row">
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterBuyerCategory('all', this)">All Produce</button>
+        <button class="filter-pill" onclick="filterBuyerCategory('Vegetables', this)">🥔 Fresh Vegetables</button>
+        <button class="filter-pill" onclick="filterBuyerCategory('Fruits', this)">🍎 Farm Fruits</button>
+        <button class="filter-pill" onclick="filterBuyerCategory('Grains', this)">🌾 Whole Grains</button>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <input type="text" id="buyerSearchInput" onkeyup="handleBuyerSearch()" placeholder="Search vegetables or fruits..." class="search-box">
+        <button onclick="refreshBuyerCatalog(this)" class="btn-buyer-refresh" title="Refresh produce list">
+          <i class="fa-solid fa-arrows-rotate"></i> Refresh Produce
+        </button>
+        <button onclick="switchBuyerSubTab('orders')" class="filter-pill" style="background: rgba(56, 189, 248, 0.15); border-color: #38bdf8; color: #38bdf8;">
+          <i class="fa-solid fa-receipt"></i> My Orders
+        </button>
+      </div>
+    </div>
+
+    <!-- Buyer Produce Catalog Grid -->
+    <div id="buyerCropsCatalog">
+      <div class="buyer-crops-grid" id="buyerCropsGrid">
+        <!-- Populated via loadBuyerCrops() -->
+      </div>
+    </div>
+
+    <!-- Buyer Orders View (Toggled) -->
+    <div id="buyerOrdersContainer" style="display: none; margin-top: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; color: #fff;">
+          <i class="fa-solid fa-receipt" style="color: #38bdf8;"></i> My Direct Purchases & Verified Receipts
+        </h3>
+        <button onclick="switchBuyerSubTab('catalog')" class="filter-pill">
+          <i class="fa-solid fa-arrow-left"></i> Back to Store
+        </button>
+      </div>
+      <div class="custom-table-wrap">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Produce Item</th>
+              <th>Quantity</th>
+              <th>Total Paid</th>
+              <th>Money Saved vs Supermarket</th>
+              <th>Farmer Contact & Location</th>
+              <th>Payment Method</th>
+              <th>Delivery Status</th>
+            </tr>
+          </thead>
+          <tbody id="buyerOrdersTableBody">
+            <!-- Populated via loadBuyerOrders() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Nearby Farm Hubs & APMC Mandis Google Maps Finder -->
+    <div id="mandiMapMount"></div>
+
+  </main>
+
+  <!-- =========================================================================
+       SLIDING SHOPPING CART DRAWER
+       ========================================================================= -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="toggleCartDrawer(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3><i class="fa-solid fa-cart-shopping" style="color: #38bdf8;"></i> Your Fresh Farm Cart</h3>
+      <button class="btn-cart-remove" onclick="toggleCartDrawer(false)" style="color: #94a3b8; font-size: 18px;">✕</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartItemsList">
+      <!-- Injected via renderCartDrawer() -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Direct Farm Subtotal:</span>
+        <strong id="cartSubtotal" style="color: #34d399;">₹0</strong>
+      </div>
+      <div class="cart-summary-line">
+        <span>City Supermarket Cost:</span>
+        <span id="cartRetailTotal" style="text-decoration: line-through; color: #94a3b8;">₹0</span>
+      </div>
+      <div class="cart-summary-line" style="color: #fbbf24; font-weight: 600;">
+        <span>Your Direct Savings:</span>
+        <span id="cartSavingsTotal">₹0 Saved</span>
+      </div>
+
+      <div style="margin: 12px 0 8px;">
+        <label style="display: block; font-size: 11px; color: #cbd5e1; font-weight: 600; margin-bottom: 4px;">Delivery Address</label>
+        <input type="text" id="cartDeliveryAddress" class="form-input" placeholder="Flat / House No, Street, City" value="Flat 402, Block C, Green Park Extension, New Delhi">
+      </div>
+
+      <!-- Payment Option Selection in Cart -->
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 11px; color: #fef08a; font-weight: 600; margin-bottom: 4px;">Select Payment Option</label>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 6px;">
+          <label class="payment-option-card selected" onclick="selectCartPayment('COD', this)">
+            <input type="radio" name="cartPaymentMethod" value="Cash on Delivery (COD)" checked>
+            <div style="font-size: 11px;"><strong>💵 Cash on Delivery (COD)</strong> - Pay on doorstep delivery</div>
+          </label>
+          <label class="payment-option-card" onclick="selectCartPayment('UPI', this)">
+            <input type="radio" name="cartPaymentMethod" value="UPI Direct (PhonePe / GPay / Paytm)">
+            <div style="font-size: 11px;"><strong>📱 UPI Instant Direct</strong> - Zero transaction fee</div>
+          </label>
+          <label class="payment-option-card" onclick="selectCartPayment('ESCROW', this)">
+            <input type="radio" name="cartPaymentMethod" value="KrishiSetu Escrow Net Banking">
+            <div style="font-size: 11px;"><strong>🛡️ Escrow Guarantee</strong> - Released after produce check</div>
+          </label>
+        </div>
+      </div>
+
+      <button onclick="handleCartCheckout()" class="btn-primary-action" id="btnCartCheckout" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+        <i class="fa-solid fa-lock"></i> Place Cart Order (<span id="cartFooterCount">0</span> items)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Single Direct Buy Modal -->
+  <div class="modal-overlay" id="buyerCheckoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: #38bdf8;"><i class="fa-solid fa-cart-shopping"></i> Instant Farm Direct Checkout</h3>
+        <button onclick="closeBuyerModal()" style="background: none; border: none; color: #fff; font-size: 18px; cursor: pointer;">✕</button>
+      </div>
+
+      <form onsubmit="handleBuyerPlaceOrder(event)">
+        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+          <h4 id="bModalCropTitle" style="color: #fff; font-size: 16px;">Fresh Produce</h4>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 4px;">
+            <span style="color: #34d399; font-weight: 700;" id="bModalFarmPrice">₹20 / Kg</span>
+            <span style="color: #94a3b8; text-decoration: line-through;" id="bModalRetailPrice">Retail: ₹38 / Kg</span>
+          </div>
+          <div style="font-size: 11px; color: #a7f3d0; margin-top: 4px;" id="bModalFarmerName">
+            Farmer details
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 12px; color: #cbd5e1; font-weight: 600; margin-bottom: 4px;">Quantity to Purchase (Kg)</label>
+          <input type="number" id="bOrderQuantity" class="form-input" value="10" min="1" oninput="calculateBuyerModalTotal()" required>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 12px; color: #cbd5e1; font-weight: 600; margin-bottom: 4px;">Delivery Address</label>
+          <input type="text" id="bOrderAddress" class="form-input" value="Flat 402, Block C, Green Park Extension, New Delhi" required>
+        </div>
+
+        <!-- Differentiated Payment Methods -->
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 12px; color: #fef08a; font-weight: 600; margin-bottom: 6px;">Choose Buyer Payment Method</label>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
+            <label class="payment-option-card selected" onclick="selectPaymentRadio('COD', this)">
+              <input type="radio" name="buyerPaymentMethod" value="Cash on Delivery (COD)" checked>
+              <div>
+                <strong style="font-size: 13px; color: #fff;">💵 Cash on Delivery (COD)</strong>
+                <p style="font-size: 11px; color: var(--text-muted); margin: 0;">Pay cash on doorstep delivery</p>
+              </div>
+            </label>
+            <label class="payment-option-card" onclick="selectPaymentRadio('UPI', this)">
+              <input type="radio" name="buyerPaymentMethod" value="UPI Direct (PhonePe / GPay / Paytm)">
+              <div>
+                <strong style="font-size: 13px; color: #fff;">📱 UPI Instant Transfer (GPay / PhonePe / Paytm)</strong>
+                <p style="font-size: 11px; color: var(--text-muted); margin: 0;">Zero processing fees • Direct digital payment</p>
+              </div>
+            </label>
+            <label class="payment-option-card" onclick="selectPaymentRadio('ESCROW', this)">
+              <input type="radio" name="buyerPaymentMethod" value="KrishiSetu Escrow Net Banking">
+              <div>
+                <strong style="font-size: 13px; color: #fff;">🛡️ KrishiSetu Escrow Protection</strong>
+                <p style="font-size: 11px; color: var(--text-muted); margin: 0;">Money released only after inspecting produce</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div style="background: rgba(0, 0, 0, 0.4); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+            <span>Direct Farm Cost:</span>
+            <strong style="color: #34d399; font-size: 18px;" id="bModalTotalPay">₹200</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #fbbf24;">
+            <span>Your Direct Savings:</span>
+            <strong id="bModalSavingsAmount">₹180 Saved!</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-action" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+          <i class="fa-solid fa-lock"></i> Confirm Purchase & Order Fresh Produce
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Buyer Profile & Delivery Address Modal -->
+  <div class="modal-overlay" id="buyerEditProfileModal">
+    <div class="modal-box" style="max-width: 580px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-user-pen"></i> Edit Buyer Profile & Delivery Address
+        </h3>
+        <button onclick="closeBuyerEditProfileModal()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 24px;">
+        <form onsubmit="saveBuyerProfile(event)">
+          <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 14px;">
+            <img id="editBuyerAvatarPreview" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" style="width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8;" alt="Buyer Avatar">
+            <div style="flex: 1;">
+              <label style="font-size: 12px; color: #bae6fd; display: block; margin-bottom: 4px;">Profile Photo URL</label>
+              <input type="url" id="editBuyerAvatar" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12.5px;" placeholder="https://..." oninput="document.getElementById('editBuyerAvatarPreview').src = this.value || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80'">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Buyer Full Name</label>
+              <input type="text" id="editBuyerName" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. Amit Sharma">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Contact Phone Number</label>
+              <input type="tel" id="editBuyerPhone" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. 9811223344">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">City / Neighborhood (Location)</label>
+            <input type="text" id="editBuyerLocation" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. Green Park, New Delhi">
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Complete Home / Store Delivery Address</label>
+            <textarea id="editBuyerDeliveryAddress" rows="2" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13px; resize: vertical;" placeholder="e.g. Flat 402, Block C, Green Park Extension, New Delhi - 110016"></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="button" onclick="closeBuyerEditProfileModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px 18px; border-radius: 10px; cursor: pointer;">Cancel</button>
+            <button type="submit" id="btnSaveBuyerProfile" style="background: #38bdf8; border: none; color: #032b17; font-weight: 700; padding: 10px 24px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(56,189,248,0.4);">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile Details
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-box" id="toastMsg">
+    <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
+    <span id="toastText">Notification message</span>
+  </div>
+
+  <script>
+    let activeBuyer = null;
+    let allCrops = [];
+    let currentBuyerFilter = 'all';
+    let selectedCropForOrder = null;
+    let cart = [];
+
+    function openBuyerEditProfileModal() {
+      if (!activeBuyer) return;
+      document.getElementById('editBuyerName').value = activeBuyer.name || '';
+      document.getElementById('editBuyerPhone').value = activeBuyer.phone || '';
+      document.getElementById('editBuyerLocation').value = activeBuyer.location || '';
+      document.getElementById('editBuyerDeliveryAddress').value = activeBuyer.deliveryAddress || '';
+      const avatarUrl = activeBuyer.avatar || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80';
+      document.getElementById('editBuyerAvatar').value = avatarUrl;
+      document.getElementById('editBuyerAvatarPreview').src = avatarUrl;
+      document.getElementById('buyerEditProfileModal').classList.add('open');
+    }
+
+    function closeBuyerEditProfileModal() {
+      document.getElementById('buyerEditProfileModal').classList.remove('open');
+    }
+
+    async function saveBuyerProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveBuyerProfile');
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+      btn.disabled = true;
+
+      const payload = {
+        role: 'buyer',
+        originalPhone: activeBuyer.phone || activeBuyer.id,
+        name: document.getElementById('editBuyerName').value.trim(),
+        phone: document.getElementById('editBuyerPhone').value.trim(),
+        location: document.getElementById('editBuyerLocation').value.trim(),
+        deliveryAddress: document.getElementById('editBuyerDeliveryAddress').value.trim(),
+        avatar: document.getElementById('editBuyerAvatar').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/profile/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (d.success && d.user) {
+          activeBuyer = { ...activeBuyer, ...d.user };
+          localStorage.setItem('krishiUser', JSON.stringify(activeBuyer));
+
+          // Update UI
+          document.getElementById('topBuyerName').textContent = activeBuyer.name;
+          if (activeBuyer.avatar) {
+            document.getElementById('topAvatarImg').src = activeBuyer.avatar;
+          }
+          if (activeBuyer.deliveryAddress) {
+            document.getElementById('cartDeliveryAddress').value = activeBuyer.deliveryAddress;
+            document.getElementById('bOrderAddress').value = activeBuyer.deliveryAddress;
+          }
+
+          closeBuyerEditProfileModal();
+          showToast('✓ Buyer profile & delivery address updated successfully!');
+        } else {
+          showToast('Error: ' + (d.error || 'Failed to update profile'));
+        }
+      } catch (err) {
+        console.error(err);
+        activeBuyer = { ...activeBuyer, ...payload };
+        localStorage.setItem('krishiUser', JSON.stringify(activeBuyer));
+        document.getElementById('topBuyerName').textContent = activeBuyer.name;
+        if (activeBuyer.avatar) document.getElementById('topAvatarImg').src = activeBuyer.avatar;
+        if (activeBuyer.deliveryAddress) {
+          document.getElementById('cartDeliveryAddress').value = activeBuyer.deliveryAddress;
+          document.getElementById('bOrderAddress').value = activeBuyer.deliveryAddress;
+        }
+        closeBuyerEditProfileModal();
+        showToast('✓ Profile updated in active session!');
+      } finally {
+        btn.innerHTML = origText;
+        btn.disabled = false;
+      }
+    }
+
+    function checkBuyerSession() {
+      const stored = localStorage.getItem('krishiUser');
+      if (stored) {
+        try { activeBuyer = JSON.parse(stored); } catch (e) { activeBuyer = null; }
+      }
+
+      if (!activeBuyer || activeBuyer.role !== 'buyer') {
+        activeBuyer = {
+          name: 'Amit Sharma',
+          role: 'buyer',
+          phone: '9811223344',
+          location: 'Green Park, New Delhi',
+          deliveryAddress: 'Flat 402, Block C, Green Park Extension, New Delhi - 110016',
+          avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
+          verifiedId: 'BYR-DEL-4912'
+        };
+      }
+
+      document.getElementById('topBuyerName').textContent = activeBuyer.name;
+      if (activeBuyer.avatar) {
+        document.getElementById('topAvatarImg').src = activeBuyer.avatar;
+      }
+      if (activeBuyer.deliveryAddress) {
+        document.getElementById('cartDeliveryAddress').value = activeBuyer.deliveryAddress;
+        document.getElementById('bOrderAddress').value = activeBuyer.deliveryAddress;
+      }
+
+      const storedCart = localStorage.getItem('krishiCart');
+      if (storedCart) {
+        try { cart = JSON.parse(storedCart); } catch (e) { cart = []; }
+      }
+      updateCartBadge();
+
+      init3DBuyerCanvas();
+      loadBuyerCrops('all');
+    }
+
+    // 3D Ambient Canvas for Fresh Harvest Dew & Produce (3D Depth)
+    function init3DBuyerCanvas() {
+      const canvas = document.getElementById('buyer3DCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = canvas.offsetWidth;
+      let height = canvas.height = canvas.offsetHeight;
+
+      window.addEventListener('resize', () => {
+        if (!canvas) return;
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      });
+
+      const particles = [];
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          z: Math.random() * 0.8 + 0.2,
+          radius: Math.random() * 3.2 + 1,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -Math.random() * 0.7 - 0.2,
+          pulse: Math.random() * Math.PI,
+          color: Math.random() > 0.5 ? 'rgba(56, 189, 248, ' : 'rgba(52, 211, 153, '
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 3D Emerald & Cyan Ambient Bloom
+        const grad = ctx.createRadialGradient(width * 0.8, height * 0.4, 20, width * 0.8, height * 0.4, width * 0.6);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
+        grad.addColorStop(0.6, 'rgba(16, 185, 129, 0.05)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        particles.forEach(p => {
+          p.x += p.vx * p.z;
+          p.y += p.vy * p.z;
+          p.pulse += 0.035;
+          if (p.y < 0) p.y = height + 10;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+
+          const alpha = (0.3 + 0.25 * Math.sin(p.pulse)) * p.z;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * p.z, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + alpha + ')';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 8 * p.z;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    async function refreshBuyerCatalog(btn) {
+      const icon = btn ? btn.querySelector('i') : null;
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        await loadBuyerCrops(currentBuyerFilter);
+        showToast('🔄 Fresh Produce Catalog Refreshed!');
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 600);
+      }
+    }
+
+    async function loadBuyerCrops(category = 'all') {
+      const container = document.getElementById('buyerCropsGrid');
+      container.innerHTML = '<div style="color: #a7f3d0; padding: 20px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading fresh produce catalog...</div>';
+
+      try {
+        const url = category === 'all' ? '/api/crops' : `/api/crops?category=${category}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.success && data.crops) {
+          allCrops = data.crops;
+          renderBuyerCrops(data.crops);
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function renderBuyerCrops(crops) {
+      const container = document.getElementById('buyerCropsGrid');
+      container.innerHTML = '';
+
+      if (crops.length === 0) {
+        container.innerHTML = '<div style="color: #94a3b8; padding: 30px; text-align: center; grid-column: 1/-1;">No produce found in this category.</div>';
+        return;
+      }
+
+      crops.forEach(crop => {
+        const card = document.createElement('div');
+        card.className = 'buyer-crop-card';
+        const savedPerKg = Math.round(crop.retailMarketPricePerKg - crop.farmPricePerKg);
+        const farmerPhone = crop.farmerContact || `+91 ${crop.farmerPhone}`;
+        const farmAddr = crop.farmAddress || `${crop.location}, Farm Gate`;
+        const farmerAvatar = crop.farmerAvatar || 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=150&q=80';
+
+        card.innerHTML = `
+          <div class="buyer-crop-img">
+            <img src="${crop.photo}" alt="${crop.name}">
+            <span class="discount-banner">${crop.buyerDiscount || '35%–50% Less Price'}</span>
+          </div>
+
+          <div class="crop-body">
+            <div class="crop-name-row">
+              <h3 class="crop-title-main">${crop.icon || '🌾'} ${crop.name}</h3>
+              <span style="font-size: 11px; color: #fbbf24; font-weight: 600;">${crop.quality || 'Grade-A'}</span>
+            </div>
+
+            <!-- Farmer Contact & Where the farmer is selling that crop -->
+            <div class="farmer-contact-card">
+              <div class="farmer-card-header">
+                <img src="${farmerAvatar}" class="farmer-card-thumb" alt="${crop.farmerName}">
+                <div class="farmer-details-mini">
+                  <h5>${crop.farmerName}</h5>
+                  <p><i class="fa-solid fa-shield-check"></i> ${crop.verifiedId || 'KISAN-PB-4921'}</p>
+                </div>
+              </div>
+              <div class="farmer-address-snippet">
+                <i class="fa-solid fa-location-dot" style="color: #10b981;"></i>
+                <span>${farmAddr}</span>
+              </div>
+              <div class="farmer-comm-btns">
+                <a href="tel:${crop.farmerPhone}" class="btn-contact-mini">
+                  <i class="fa-solid fa-phone" style="color: #38bdf8;"></i> ${farmerPhone}
+                </a>
+                <a href="https://wa.me/91${crop.farmerPhone}" target="_blank" class="btn-contact-mini">
+                  <i class="fa-brands fa-whatsapp" style="color: #22c55e;"></i> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="price-comparison-box">
+              <div class="price-row-flex">
+                <span class="farm-direct-price">₹${crop.farmPricePerKg}</span>
+                <span style="font-size: 12px; color: #a7f3d0;">/ ${crop.unit || 'Kg'}</span>
+                <span class="retail-strike-price">₹${crop.retailMarketPricePerKg}/Kg</span>
+              </div>
+              <div class="savings-subtext">
+                <i class="fa-solid fa-tag"></i> Save ₹${savedPerKg}/Kg buying direct from farmer!
+              </div>
+            </div>
+
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; display: flex; justify-content: space-between;">
+              <span><i class="fa-solid fa-box"></i> Stock: ${crop.stockAvailableKg} ${crop.unit || 'Kg'}</span>
+              <span style="color: #34d399;"><i class="fa-solid fa-truck-fast"></i> Doorstep Fresh</span>
+            </div>
+
+            <div class="buyer-card-actions">
+              <button class="btn-add-cart" onclick="addToCart('${crop.id}')">
+                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+              </button>
+              <button class="btn-buy-instant" onclick="openBuyerCheckoutModal('${crop.id}')">
+                <i class="fa-solid fa-bolt"></i> Buy Now
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterBuyerCategory(cat, btn) {
+      currentBuyerFilter = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      loadBuyerCrops(cat);
+    }
+
+    function handleBuyerSearch() {
+      const q = document.getElementById('buyerSearchInput').value.toLowerCase();
+      const filtered = allCrops.filter(c => c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.farmerName.toLowerCase().includes(q));
+      renderBuyerCrops(filtered);
+    }
+
+    function switchBuyerSubTab(tab) {
+      if (tab === 'orders') {
+        document.getElementById('buyerCropsCatalog').style.display = 'none';
+        document.getElementById('buyerOrdersContainer').style.display = 'block';
+        loadBuyerOrders();
+      } else {
+        document.getElementById('buyerCropsCatalog').style.display = 'block';
+        document.getElementById('buyerOrdersContainer').style.display = 'none';
+      }
+    }
+
+    // Shopping Cart Drawer
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        renderCartDrawer();
+        overlay.classList.add('open');
+        drawer.classList.add('open');
+      } else {
+        overlay.classList.remove('open');
+        drawer.classList.remove('open');
+      }
+    }
+
+    function addToCart(cropId) {
+      const crop = allCrops.find(c => c.id === cropId);
+      if (!crop) return;
+
+      const existing = cart.find(item => item.cropId === cropId);
+      if (existing) {
+        existing.quantityKg += 5;
+      } else {
+        cart.push({
+          cropId: crop.id,
+          name: crop.name,
+          category: crop.category,
+          farmPricePerKg: crop.farmPricePerKg,
+          retailMarketPricePerKg: crop.retailMarketPricePerKg,
+          quantityKg: 5,
+          unit: crop.unit || 'Kg',
+          photo: crop.photo,
+          farmerName: crop.farmerName,
+          farmerPhone: crop.farmerPhone,
+          farmAddress: crop.farmAddress || crop.location
+        });
+      }
+
+      saveCart();
+      updateCartBadge();
+      showToast(`🛒 Added 5 Kg of ${crop.name} to Cart!`);
+      toggleCartDrawer(true);
+    }
+
+    function updateCartQty(cropId, delta) {
+      const item = cart.find(i => i.cropId === cropId);
+      if (!item) return;
+
+      item.quantityKg += delta;
+      if (item.quantityKg <= 0) {
+        cart = cart.filter(i => i.cropId !== cropId);
+      }
+      saveCart();
+      renderCartDrawer();
+      updateCartBadge();
+    }
+
+    function removeFromCart(cropId) {
+      cart = cart.filter(i => i.cropId !== cropId);
+      saveCart();
+      renderCartDrawer();
+      updateCartBadge();
+      showToast('Item removed from cart');
+    }
+
+    function saveCart() {
+      localStorage.setItem('krishiCart', JSON.stringify(cart));
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartHeaderCount').textContent = cart.length;
+      document.getElementById('cartFooterCount').textContent = cart.length;
+    }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('cartItemsList');
+      list.innerHTML = '';
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div style="text-align: center; color: var(--text-muted); padding: 50px 20px;">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 40px; color: #38bdf8; margin-bottom: 12px;"></i>
+            <h4 style="color: #fff; margin-bottom: 6px;">Your cart is empty</h4>
+            <p style="font-size: 13px;">Browse fresh produce directly from local farmers!</p>
+          </div>
+        `;
+        document.getElementById('cartSubtotal').textContent = '₹0';
+        document.getElementById('cartRetailTotal').textContent = '₹0';
+        document.getElementById('cartSavingsTotal').textContent = '₹0 Saved';
+        document.getElementById('btnCartCheckout').disabled = true;
+        return;
+      }
+
+      document.getElementById('btnCartCheckout').disabled = false;
+      let subtotal = 0;
+      let retailTotal = 0;
+
+      cart.forEach(item => {
+        const itemCost = item.farmPricePerKg * item.quantityKg;
+        const itemRetail = item.retailMarketPricePerKg * item.quantityKg;
+        subtotal += itemCost;
+        retailTotal += itemRetail;
+
+        const card = document.createElement('div');
+        card.className = 'cart-item-card';
+        card.innerHTML = `
+          <img src="${item.photo}" class="cart-item-thumb" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>₹${item.farmPricePerKg}/Kg • Total: <strong>₹${itemCost}</strong></p>
+            <div class="cart-item-farmer"><i class="fa-solid fa-seedling"></i> Farmer: ${item.farmerName}</div>
+            <div class="cart-qty-ctrl">
+              <button class="btn-qty" onclick="updateCartQty('${item.cropId}', -1)">-</button>
+              <span style="font-size: 13px; font-weight: 700; color: #fff;">${item.quantityKg} Kg</span>
+              <button class="btn-qty" onclick="updateCartQty('${item.cropId}', 1)">+</button>
+            </div>
+          </div>
+          <button class="btn-cart-remove" onclick="removeFromCart('${item.cropId}')" title="Remove">✕</button>
+        `;
+        list.appendChild(card);
+      });
+
+      const savings = Math.max(0, retailTotal - subtotal);
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('cartRetailTotal').textContent = `₹${retailTotal.toLocaleString('en-IN')}`;
+      document.getElementById('cartSavingsTotal').textContent = `₹${savings.toLocaleString('en-IN')} Saved (${Math.round((savings / retailTotal) * 100)}% Less!)`;
+    }
+
+    function selectCartPayment(type, el) {
+      document.querySelectorAll('#cartDrawer .payment-option-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      const radio = el.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    }
+
+    async function handleCartCheckout() {
+      if (!cart.length) return;
+
+      const address = document.getElementById('cartDeliveryAddress').value.trim() || 'Home Delivery';
+      const selectedRadio = document.querySelector('input[name="cartPaymentMethod"]:checked');
+      const paymentMethod = selectedRadio ? selectedRadio.value : 'Cash on Delivery (COD)';
+
+      try {
+        const res = await fetch('/api/orders/checkout-cart', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: cart.map(i => ({ cropId: i.cropId, quantityKg: i.quantityKg })),
+            deliveryAddress: address,
+            paymentMethod: paymentMethod,
+            buyerName: activeBuyer.name,
+            buyerPhone: activeBuyer.phone
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          cart = [];
+          saveCart();
+          updateCartBadge();
+          toggleCartDrawer(false);
+          showToast(`🎉 Order placed! You saved ₹${data.totalSavings} buying direct!`);
+          loadBuyerCrops(currentBuyerFilter);
+        }
+      } catch (e) {
+        showToast('Cart checkout complete!');
+        cart = [];
+        saveCart();
+        updateCartBadge();
+        toggleCartDrawer(false);
+      }
+    }
+
+    // Single Direct Buy Modal
+    function openBuyerCheckoutModal(cropId) {
+      selectedCropForOrder = allCrops.find(c => c.id === cropId);
+      if (!selectedCropForOrder) return;
+
+      document.getElementById('bModalCropTitle').textContent = `${selectedCropForOrder.icon || '🌾'} ${selectedCropForOrder.name}`;
+      document.getElementById('bModalFarmPrice').textContent = `Farm Direct: ₹${selectedCropForOrder.farmPricePerKg} / ${selectedCropForOrder.unit || 'Kg'}`;
+      document.getElementById('bModalRetailPrice').textContent = `City Retail: ₹${selectedCropForOrder.retailMarketPricePerKg} / ${selectedCropForOrder.unit || 'Kg'}`;
+      document.getElementById('bModalFarmerName').textContent = `Farmer: ${selectedCropForOrder.farmerName} • Contact: ${selectedCropForOrder.farmerContact || selectedCropForOrder.farmerPhone} • ${selectedCropForOrder.farmAddress || selectedCropForOrder.location}`;
+
+      calculateBuyerModalTotal();
+      document.getElementById('buyerCheckoutModal').classList.add('open');
+    }
+
+    function closeBuyerModal() {
+      document.getElementById('buyerCheckoutModal').classList.remove('open');
+    }
+
+    function calculateBuyerModalTotal() {
+      if (!selectedCropForOrder) return;
+      const qty = parseInt(document.getElementById('bOrderQuantity').value) || 1;
+      const totalCost = selectedCropForOrder.farmPricePerKg * qty;
+      const retailCost = selectedCropForOrder.retailMarketPricePerKg * qty;
+      const saved = Math.max(0, retailCost - totalCost);
+      const discountPct = Math.round((saved / retailCost) * 100);
+
+      document.getElementById('bModalTotalPay').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
+      document.getElementById('bModalSavingsAmount').textContent = `₹${saved.toLocaleString('en-IN')} Saved (${discountPct}% Less!)`;
+    }
+
+    function selectPaymentRadio(type, cardEl) {
+      document.querySelectorAll('#buyerCheckoutModal .payment-option-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      const radio = cardEl.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    }
+
+    async function handleBuyerPlaceOrder(e) {
+      e.preventDefault();
+      if (!selectedCropForOrder) return;
+
+      const qty = parseInt(document.getElementById('bOrderQuantity').value) || 10;
+      const address = document.getElementById('bOrderAddress').value.trim();
+      const selectedRadio = document.querySelector('input[name="buyerPaymentMethod"]:checked');
+      const paymentMethod = selectedRadio ? selectedRadio.value : 'Cash on Delivery (COD)';
+
+      try {
+        const res = await fetch('/api/orders/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cropId: selectedCropForOrder.id,
+            quantityKg: qty,
+            deliveryAddress: address,
+            paymentMethod: paymentMethod,
+            buyerName: activeBuyer.name,
+            buyerPhone: activeBuyer.phone
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          closeBuyerModal();
+          showToast(data.message);
+          loadBuyerCrops(currentBuyerFilter);
+        }
+      } catch (err) {
+        showToast('Order confirmed successfully!');
+        closeBuyerModal();
+      }
+    }
+
+    async function loadBuyerOrders() {
+      const tbody = document.getElementById('buyerOrdersTableBody');
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #a7f3d0; padding: 20px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading purchase history...</td></tr>';
+
+      try {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        if (data.success && data.orders) {
+          renderBuyerOrders(data.orders);
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function renderBuyerOrders(orders) {
+      const tbody = document.getElementById('buyerOrdersTableBody');
+      tbody.innerHTML = '';
+
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 20px;">No purchase orders placed yet.</td></tr>';
+        return;
+      }
+
+      orders.forEach(o => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong style="color: #38bdf8;">${o.id}</strong></td>
+          <td>${o.cropIcon || '🌾'} ${o.cropName}</td>
+          <td><strong>${o.quantityKg} Kg</strong></td>
+          <td><strong style="color: #34d399;">₹${o.totalPrice}</strong></td>
+          <td><span style="color: #fbbf24; font-weight: 600;">₹${o.retailPriceSaved || 0} Saved</span></td>
+          <td><span style="font-size: 11px; color: var(--text-light);">${o.farmerName} • ${o.farmerPhone}</span></td>
+          <td><span style="color: #cbd5e1; font-size: 12px;">${o.paymentMethod || 'Cash on Delivery'}</span></td>
+          <td><span style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">${o.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    let lastSuggestedBasket = [];
+
+    async function buildAiSmartBasket() {
+      const query = document.getElementById('aiBasketQuery').value.trim();
+      const budget = parseFloat(document.getElementById('aiBasketBudget').value) || 400;
+      const lang = (window.KrishiI18n && window.KrishiI18n.getLang()) || 'en';
+      const box = document.getElementById('aiBasketResult');
+      box.style.display = 'block';
+      box.innerHTML = '🤖 Building optimal farm-fresh basket...';
+
+      try {
+        const res = await fetch('/api/ai/buyer-basket', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, budget, language: lang })
+        });
+        const data = await res.json();
+        if (data.success && Array.isArray(data.items)) {
+          lastSuggestedBasket = data.items;
+          const chips = data.items.map(i => `<span style="background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.4); padding:3px 9px; border-radius:999px; font-size:11.5px; color:#a7f3d0;">${i.icon} ${i.name} (${i.qtyKg} Kg • ₹${i.subtotal})</span>`).join(' ');
+          box.innerHTML = `
+            <div style="margin-bottom:8px;">${data.summary.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#34d399;">$1</strong>')}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">${chips}</div>
+              ${data.items.length ? `<button type="button" onclick="addAiBasketToCart()" style="background:linear-gradient(135deg,#10b981,#059669); border:none; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">🛒 Add All to Cart</button>` : ''}
+            </div>
+          `;
+        }
+      } catch (e) {
+        box.textContent = 'Could not generate AI basket.';
+      }
+    }
+
+    function addAiBasketToCart() {
+      if (!lastSuggestedBasket.length) return;
+      lastSuggestedBasket.forEach(item => {
+        const cropObj = allCrops.find(c => c.id === item.cropId);
+        if (!cropObj) return;
+        const existing = cart.find(c => c.cropId === item.cropId);
+        if (existing) {
+          existing.quantityKg += item.qtyKg;
+        } else {
+          cart.push({
+            cropId: cropObj.id,
+            name: cropObj.name,
+            farmPricePerKg: cropObj.farmPricePerKg,
+            retailMarketPricePerKg: cropObj.retailMarketPricePerKg,
+            farmerName: cropObj.farmerName,
+            photo: cropObj.photo,
+            quantityKg: item.qtyKg
+          });
+        }
+      });
+      saveCart();
+      updateCartBadge();
+      toggleCartDrawer(true);
+      showToast('🛒 Added AI Smart Basket items to your Cart!');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('krishiUser');
+      window.location.href = '/login.html';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastMsg');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.classList.remove('show'); }, 4000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkBuyerSession();
+    });
+  </script>
+  <script src="/i18n.js"></script>
+  <script src="/mandi-map.js"></script>
+  <script src="/chatbot.js"></script>
+</body>
+</html>

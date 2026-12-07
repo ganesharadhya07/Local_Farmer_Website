@@ -1,0 +1,13 @@
+{
+  "name": "local-farmer-app",
+  "version": "1.0.0",
+  "description": "Kisan Bazaar - Local Farmer Marketing Information System",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "keywords": ["farmer", "marketplace", "agriculture", "kisan"],
+  "author": "",
+  "license": "MIT"
+}

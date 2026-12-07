@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Local Farmer Marketing Information System | KrishiSetu</title>
+  
+  <!-- Google Fonts: Poppins & Outfit for clean, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Three.js for 3D Atmospheric Background Particles -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       CSS Variables & Vibrant Agricultural Theme
+       ========================================================================== */
+    :root {
+      /* Farmer Emerald Green Theme */
+      --farmer-primary: #10b981;
+      --farmer-dark: #059669;
+      --farmer-glow: rgba(16, 185, 129, 0.45);
+
+      /* Buyer Golden Mustard Theme */
+      --buyer-primary: #f59e0b;
+      --buyer-dark: #d97706;
+      --buyer-glow: rgba(245, 158, 11, 0.45);
+
+      /* Admin Indigo Theme */
+      --admin-primary: #6366f1;
+      --admin-dark: #4f46e5;
+      --admin-glow: rgba(99, 102, 241, 0.45);
+
+      /* Active Dynamic Accent */
+      --theme-color: #10b981;
+      --theme-dark: #059669;
+      --theme-glow: rgba(16, 185, 129, 0.45);
+
+      /* Palette & Glass */
+      --bg-dark: #070d09;
+      --card-bg: rgba(15, 25, 18, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+      --text-light: #cbd5e1;
+      --gold-wheat: #fbbf24;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       Automatic Background Slideshow & 3D Atmospheric Particles Layer
+       ========================================================================== */
+    .bg-slideshow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-video-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%) scale(1.02);
+      object-fit: cover;
+      filter: brightness(1.05) contrast(1.12) saturate(1.35);
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      z-index: 1;
+    }
+
+    .bg-video-item.active {
+      opacity: 1;
+    }
+
+    .bg-slide-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.92) contrast(1.12) saturate(1.35);
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1.5s ease-in-out, transform 6s ease-out;
+      z-index: 1;
+    }
+
+    .bg-slide-item.active {
+      opacity: 0.96;
+      transform: scale(1);
+    }
+
+    /* Three.js 3D Floating Particles & Swaying Wave Canvas */
+    #canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Golden Hour Sunlight & Modern Bright Overlay */
+    .bg-lighting-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.22) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.20) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(5, 15, 10, 0.18) 0%, rgba(5, 15, 10, 0.55) 100%);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    /* Slide Progress Dots Indicator */
+    .bg-slide-indicators {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 15;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .slide-dot.active {
+      width: 22px;
+      border-radius: 10px;
+      background: var(--theme-color);
+      box-shadow: 0 0 8px var(--theme-color);
+    }
+
+    /* ==========================================================================
+       Clean Header
+       ========================================================================== */
+    .app-header {
+      position: relative;
+      z-index: 30;
+      background: rgba(11, 19, 13, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 0;
+    }
+
+    .navbar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--farmer-primary), var(--gold-wheat));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 4px 18px var(--farmer-glow);
+      transition: var(--transition);
+    }
+
+    .brand-icon:hover {
+      transform: rotate(6deg) scale(1.05);
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #fef08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 13px;
+      color: #a7f3d0;
+      display: block;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-header-help {
+      background: linear-gradient(135deg, #ea580c, #b45309);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
+    }
+
+    .btn-header-help:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.6);
+    }
+
+    /* ==========================================================================
+       Main Grid Layout: Showcase & Login Card
+       ========================================================================== */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      min-height: calc(100vh - 100px);
+    }
+
+    /* Left Showcase Area */
+    .showcase-area {
+      animation: entranceLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+      animation: badgeGlowPulse 3s infinite ease-in-out;
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .gradient-word {
+      background: linear-gradient(135deg, #fbbf24 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    /* Key Benefits Row */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .benefit-box {
+      background: rgba(18, 27, 20, 0.72);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 16px;
+      transition: var(--transition);
+      animation: fadeInUp 0.9s ease both;
+    }
+
+    .benefit-box:nth-child(1) { animation-delay: 0.1s; }
+    .benefit-box:nth-child(2) { animation-delay: 0.2s; }
+    .benefit-box:nth-child(3) { animation-delay: 0.3s; }
+
+    .benefit-box:hover {
+      border-color: var(--theme-color);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .benefit-icon {
+      font-size: 22px;
+      color: var(--theme-color);
+      margin-bottom: 8px;
+    }
+
+    .benefit-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .benefit-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       Right Side: Login Card
+       ========================================================================== */
+    .login-section {
+      animation: entranceRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .login-glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      animation: floatCardGently 6s ease-in-out infinite;
+    }
+
+    .card-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--theme-color), var(--gold-wheat));
+      transition: var(--transition);
+    }
+
+    .card-heading {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-heading h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .card-heading p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 3 Role Selection Tabs */
+    .role-selection-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      margin-bottom: 22px;
+    }
+
+    .role-tab {
+      padding: 10px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .role-tab i {
+      font-size: 17px;
+    }
+
+    .role-tab .role-subtitle {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .role-tab:hover {
+      color: #fff;
+    }
+
+    .role-tab.active {
+      background: var(--theme-color);
+      color: #032b17;
+      box-shadow: 0 4px 14px var(--theme-glow);
+    }
+
+    .role-tab.active .role-subtitle {
+      color: #032b17;
+      font-weight: 700;
+    }
+
+    /* Auth Toggle: Password vs Quick Mobile OTP */
+    .auth-toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .auth-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      position: relative;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .auth-toggle-btn.active {
+      color: #ffffff;
+    }
+
+    .auth-toggle-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--theme-color);
+      border-radius: 3px;
+      box-shadow: 0 0 10px var(--theme-color);
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(12, 20, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 13px 44px 13px 44px;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--theme-color);
+      box-shadow: 0 0 0 3px var(--theme-glow);
+      background: rgba(16, 28, 19, 0.95);
+    }
+
+    .form-input:focus ~ .input-icon {
+      color: var(--theme-color);
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .btn-toggle-pass:hover {
+      color: #fff;
+    }
+
+    /* OTP Code View */
+    .otp-wrapper {
+      display: none;
+      margin-bottom: 20px;
+    }
+
+    .otp-wrapper.active {
+      display: block;
+    }
+
+    .otp-boxes-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .otp-box {
+      width: 50px;
+      height: 52px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(12, 20, 14, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .otp-box:focus {
+      border-color: var(--theme-color);
+      box-shadow: 0 0 0 3px var(--theme-glow);
+    }
+
+    .otp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-resend-link {
+      background: transparent;
+      border: none;
+      color: var(--theme-color);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Admin Key */
+    .admin-group {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    /* Remember Me & Forgot Password */
+    .form-options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+
+    .remember-label input[type="checkbox"] {
+      accent-color: var(--theme-color);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .link-forgot {
+      color: #fef08a;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .link-forgot:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .btn-login-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px var(--theme-glow);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-login-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--theme-glow);
+      filter: brightness(1.1);
+    }
+
+    .spinner-icon {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 1-Click Instant Demo Testing */
+    .quick-demo-box {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .quick-demo-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .demo-pills-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-demo-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-demo-pill:hover {
+      background: var(--theme-color);
+      color: #032b17;
+    }
+
+    .card-footer-text {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-footer-text a {
+      color: var(--theme-color);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Floating Help Button */
+    .floating-help-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: linear-gradient(135deg, #ea580c, #b45309);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(234, 88, 12, 0.6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .floating-help-btn:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 12px 35px rgba(234, 88, 12, 0.8);
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .help-modal-content {
+      background: #111a13;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-xl);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+      padding: 28px;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    .modal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header-row h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .btn-close-modal:hover { background: #ef4444; }
+
+    /* Photo Viewer Modal */
+    .photo-modal-card {
+      background: #0d150f;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .photo-display-frame {
+      width: 100%;
+      height: 400px;
+      background: #000;
+    }
+
+    .photo-display-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-display-footer {
+      padding: 16px 20px;
+      background: #141f17;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background: rgba(14, 24, 18, 0.95);
+      border: 1px solid var(--theme-color);
+      border-left: 5px solid var(--theme-color);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 300;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-width: 360px;
+    }
+
+    .toast-box.show { transform: translateX(0); }
+
+    /* Dashboard Redirection Modal */
+    .dash-user-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .dash-avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--theme-color), var(--gold-wheat));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .dash-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dash-stat-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      text-align: center;
+    }
+
+    .dash-stat-item h3 {
+      font-size: 20px;
+      color: #fef08a;
+      margin-bottom: 4px;
+    }
+
+    .dash-stat-item span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes entranceLeft {
+      0% {
+        opacity: 0;
+        transform: translate3d(-35px, 0, 0) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes entranceRight {
+      0% {
+        opacity: 0;
+        transform: translate3d(35px, 0, 0) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes floatCardGently {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes badgeGlowPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(16, 185, 129, 0.45); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .showcase-area { text-align: center; }
+      .hero-title { font-size: 38px; }
+      .hero-description { margin: 0 auto 24px; }
+      .photo-grid { max-width: 580px; margin: 0 auto 20px; }
+      .benefits-grid { max-width: 580px; margin: 0 auto; }
+      .login-glass-card { max-width: 500px; margin: 0 auto; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar { padding: 0 16px; }
+      .brand-text h1 { font-size: 18px; }
+      .brand-text span { display: none; }
+      .hero-title { font-size: 28px; }
+      .photo-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .login-glass-card { padding: 24px 18px; }
+      .bg-slide-indicators { display: none; }
+      .floating-help-btn { bottom: 16px; right: 16px; padding: 10px 18px; font-size: 13px; }
+    }
+
+    /* ==========================================================================
+       3D REALISTIC PORTAL LOGIN TELEPORTATION & AUTHENTICATION ANIMATION
+       ========================================================================== */
+    .portal-3d-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(3, 12, 7, 0.94);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      will-change: opacity;
+    }
+
+    .portal-3d-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .portal-3d-tunnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 540px;
+      width: 90%;
+      padding: 24px;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+      will-change: transform, opacity;
+    }
+
+    .portal-3d-overlay.active .portal-3d-tunnel {
+      transform: scale(1);
+    }
+
+    .portal-3d-rings-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin-bottom: 22px;
+    }
+
+    .portal-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px dashed var(--theme-color);
+      box-shadow: 0 0 25px var(--theme-glow);
+    }
+
+    .portal-ring.ring-1 {
+      animation: rotateRingFast1 2.8s linear infinite;
+    }
+    .portal-ring.ring-2 {
+      width: 80%;
+      height: 80%;
+      top: 10%;
+      left: 10%;
+      border: 2px solid #34d399;
+      border-top-color: transparent;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.5);
+      animation: rotateRingFast2 2s linear infinite reverse;
+    }
+    .portal-ring.ring-3 {
+      width: 60%;
+      height: 60%;
+      top: 20%;
+      left: 20%;
+      border: 2px dotted #fbbf24;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
+      animation: rotateRingFast1 3.4s linear infinite;
+    }
+
+    @keyframes rotateRingFast1 {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes rotateRingFast2 {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+
+    .portal-core-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #10b981, #064e3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: #fff;
+      box-shadow: 0 0 30px var(--theme-color);
+      animation: pulseCoreFast 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseCoreFast {
+      0% { transform: translate(-50%, -50%) scale(0.95); }
+      100% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .portal-hud-card {
+      background: rgba(10, 25, 16, 0.95);
+      border: 1.5px solid var(--theme-color);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 25px var(--theme-glow);
+      border-radius: 20px;
+      padding: 24px 28px;
+      width: 100%;
+    }
+
+    .portal-hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--theme-color);
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--theme-color);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .portal-hud-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .portal-hud-sub {
+      font-size: 13px;
+      color: #a7f3d0;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .portal-scan-container {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .portal-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #fbbf24);
+      border-radius: 10px;
+      box-shadow: 0 0 14px var(--theme-color);
+      transition: width 0.35s ease;
+    }
+
+    .portal-scan-laser {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      animation: laserSweep 1s infinite linear;
+    }
+
+    @keyframes laserSweep {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(450%); }
+    }
+
+    .portal-telemetry-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .portal-step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .portal-step-item.active {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .portal-step-item i {
+      font-size: 13px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .portal-teleport-warp {
+      animation: smoothTeleportEntry 0.45s ease forwards !important;
+    }
+
+    @keyframes smoothTeleportEntry {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. Automatic Background Photo Slideshow (Changes Smoothly Every 5.5s)
+       ========================================================================== -->
+  <div class="bg-slideshow-container">
+    <!-- Slide 0: Golden Wheat Harvest at Sunset -->
+    <div class="bg-slide-item active" id="bgSlide0" style="background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80');"></div>
+    
+    <!-- Slide 1: Real Indian Farmer Holding Fresh Crops in Green Field -->
+    <div class="bg-slide-item" id="bgSlide1" style="background-image: url('https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=1920&q=80');"></div>
+
+    <!-- Slide 2: Fresh Farm Vegetables & Produce Basket -->
+    <div class="bg-slide-item" id="bgSlide2" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80');"></div>
+
+    <!-- Slide 3: Bountiful Local Wholesale Mandi Market -->
+    <div class="bg-slide-item" id="bgSlide3" style="background-image: url('https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&w=1920&q=80');"></div>
+
+    <!-- Three.js 3D Floating Pollen & Foliage Particles -->
+    <div id="canvas-container"></div>
+
+    <!-- Sunlight & Color Balance Overlay -->
+    <div class="bg-lighting-overlay" id="lightingOverlay"></div>
+  </div>
+
+  <!-- Automatic Slide Progress Dots -->
+  <div class="bg-slide-indicators">
+    <span style="font-size: 11px; color: #a7f3d0; margin-right: 4px;"><i class="fa-solid fa-camera"></i> Live Scenery:</span>
+    <div class="slide-dot active" onclick="manualJumpSlide(0)"></div>
+    <div class="slide-dot" onclick="manualJumpSlide(1)"></div>
+    <div class="slide-dot" onclick="manualJumpSlide(2)"></div>
+    <div class="slide-dot" onclick="manualJumpSlide(3)"></div>
+  </div>
+
+  <!-- ==========================================================================
+       2. Clean Navigation Header
+       ========================================================================== -->
+  <header class="app-header">
+    <nav class="navbar">
+      <a href="#" class="brand-box">
+        <div class="brand-icon">
+          <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+        <div class="brand-text">
+          <h1>KrishiSetu</h1>
+          <span data-i18n="login_tagline">Local Farmer Marketing Information System</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <!-- Clean Help Button -->
+        <button class="btn-header-help" onclick="openHelpModal()">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>Help & Support</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       3. Main Layout: About & Photos Showcase + Sleek Login Card
+       ========================================================================== -->
+  <main class="main-container">
+    <!-- Left Showcase: About System & Realistic Farm Photos -->
+    <section class="showcase-area">
+      <div class="verified-pill">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Verified Agricultural Marketing Portal</span>
+      </div>
+
+      <h2 class="hero-title">
+        Buy Fresh From Local Farmers at <br>
+        <span class="gradient-word">Direct Low Farm Prices</span>
+      </h2>
+
+      <p class="hero-description">
+        Not just a wholesale portal — everyday buyers and families can buy fresh vegetables, fruits, and grains directly from local farmers at <strong>35%–50% less price</strong> than supermarkets, while farmers earn 100% fair profit with zero middlemen!
+      </p>
+
+      <!-- Key Benefits Row -->
+      <div class="benefits-grid">
+        <div class="benefit-box">
+          <div class="benefit-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h4>Zero Middlemen</h4>
+          <p>Farmers keep 100% of their profits with fair direct buyer connections.</p>
+        </div>
+        <div class="benefit-box">
+          <div class="benefit-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h4>Transparent Deals</h4>
+          <p>Real-time pricing and verified weighing at local mandi centers.</p>
+        </div>
+        <div class="benefit-box">
+          <div class="benefit-icon"><i class="fa-solid fa-shield-check"></i></div>
+          <h4>Direct Bank Transfer</h4>
+          <p>Instant digital payments deposited directly into your verified bank account.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Side: Login Card -->
+    <section class="login-section">
+      <div class="login-glass-card" id="loginCard">
+        <div class="card-top-bar" id="cardTopBar"></div>
+
+        <div class="card-heading">
+          <h2 data-i18n="login_title">Sign In to Your Account</h2>
+          <p data-i18n="login_pending_notice">New farmer & consumer accounts require APMC Admin approval before sign-in.</p>
+        </div>
+
+        <div id="pendingAuthAlert" style="display:none; background:rgba(245,158,11,0.14); border:1.5px solid rgba(251,191,36,0.55); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:12.5px; color:#fef08a; line-height:1.45;"></div>
+
+        <!-- 3 Role Selection Tabs (Farmer, Buyer, Admin) -->
+        <div class="role-selection-tabs">
+          <button class="role-tab active" id="tabFarmer" onclick="switchRole('farmer')">
+            <i class="fa-solid fa-person-digging"></i>
+            <span data-i18n="login_role_farmer">Farmer</span>
+            <span class="role-subtitle">Sell Crops</span>
+          </button>
+          <button class="role-tab" id="tabBuyer" onclick="switchRole('buyer')">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span data-i18n="login_role_buyer">Buyer</span>
+            <span class="role-subtitle">Bulk Purchase</span>
+          </button>
+          <button class="role-tab" id="tabAdmin" onclick="switchRole('admin')">
+            <i class="fa-solid fa-user-shield"></i>
+            <span data-i18n="login_role_admin">Admin</span>
+            <span class="role-subtitle">Market Control</span>
+          </button>
+        </div>
+
+        <!-- Auth Toggle: Password vs Quick Mobile OTP -->
+        <div class="auth-toggle-row">
+          <button class="auth-toggle-btn active" id="btnModePassword" onclick="switchAuthMode('password')">
+            <i class="fa-solid fa-key"></i> Password Login
+          </button>
+          <button class="auth-toggle-btn" id="btnModeOtp" onclick="switchAuthMode('otp')">
+            <i class="fa-solid fa-mobile-screen"></i> Mobile OTP Login
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleFormSubmit(event)">
+          <!-- Primary Identifier Input (Mobile / Email / ID) -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="loginId" id="labelIdentifier">
+                Farmer Mobile Number or User ID
+              </label>
+              <span style="font-size: 11px; color: #a7f3d0;" id="identifierBadge">Verified Access</span>
+            </div>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-mobile-screen input-icon" id="idIcon"></i>
+              <input 
+                type="text" 
+                id="loginId" 
+                class="form-input" 
+                placeholder="Enter 10-digit mobile number or ID"
+                value="9876543210"
+                required
+                autocomplete="username"
+              >
+            </div>
+          </div>
+
+          <!-- Password Field View -->
+          <div class="form-group" id="passwordGroup">
+            <div class="form-label-row">
+              <label class="form-label" for="loginPass" id="labelPassword">Password / PIN</label>
+              <a href="#" class="link-forgot" onclick="handleForgotPassword(event)">Forgot Password?</a>
+            </div>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input 
+                type="password" 
+                id="loginPass" 
+                class="form-input" 
+                placeholder="Enter your secret password"
+                value="farmer123"
+                required
+                autocomplete="current-password"
+              >
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()">
+                <i class="fa-solid fa-eye" id="passEyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- OTP Input Field View (Shown in OTP Mode) -->
+          <div class="otp-wrapper" id="otpGroup">
+            <div class="form-label-row">
+              <label class="form-label">Enter 6-Digit SMS Code</label>
+              <span style="color: #fbbf24; font-size: 11px;"><i class="fa-regular fa-clock"></i> <span id="otpCountdown">01:59</span></span>
+            </div>
+            <div class="otp-boxes-row">
+              <input type="text" maxlength="1" class="otp-box" value="7" onkeyup="handleOtpKey(this, 1)">
+              <input type="text" maxlength="1" class="otp-box" value="2" onkeyup="handleOtpKey(this, 2)">
+              <input type="text" maxlength="1" class="otp-box" value="8" onkeyup="handleOtpKey(this, 3)">
+              <input type="text" maxlength="1" class="otp-box" value="4" onkeyup="handleOtpKey(this, 4)">
+              <input type="text" maxlength="1" class="otp-box" value="1" onkeyup="handleOtpKey(this, 5)">
+              <input type="text" maxlength="1" class="otp-box" value="9" onkeyup="handleOtpKey(this, 6)">
+            </div>
+            <div class="otp-meta">
+              <span>Didn't receive SMS?</span>
+              <button type="button" class="btn-resend-link" onclick="resendOtpCode()">Resend Code</button>
+            </div>
+          </div>
+
+          <!-- Admin Security Key (Only Shown for Admin Role) -->
+          <div class="form-group admin-group" id="adminKeyGroup">
+            <div class="form-label-row">
+              <label class="form-label" for="adminKey">
+                <i class="fa-solid fa-shield-halved" style="color: #818cf8;"></i> APMC Security Passcode
+              </label>
+            </div>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-fingerprint input-icon"></i>
+              <input 
+                type="text" 
+                id="adminKey" 
+                class="form-input" 
+                placeholder="Enter Official Admin Security Key"
+                value="APMC-GOV-2026-KEY"
+              >
+            </div>
+          </div>
+
+          <!-- Remember Me Checkbox -->
+          <div class="form-options-row">
+            <label class="remember-label">
+              <input type="checkbox" id="rememberMeCheckbox" checked>
+              <span>Remember this session</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-login-submit" id="btnSubmit">
+            <span class="spinner-icon" id="submitSpinner"></span>
+            <i class="fa-solid fa-arrow-right-to-bracket" id="submitIcon"></i>
+            <span id="submitBtnText">Login as Farmer</span>
+          </button>
+        </form>
+
+        <div class="card-footer-text">
+          <span>New to this platform?</span> 
+          <a href="#" onclick="handleNewRegistration(event)" data-i18n="login_create_acc">Create a New Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help & Support Modal -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="help-modal-content">
+      <div class="modal-header-row">
+        <h3>
+          <i class="fa-solid fa-circle-question" style="color: #f59e0b;"></i>
+          <span>Farmer & Buyer Help Center</span>
+        </h3>
+        <button class="btn-close-modal" onclick="closeHelpModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Toll-Free Helpline Banner -->
+      <div style="background: linear-gradient(135deg, #78350f, #9a3412); border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
+        <div>
+          <h4 style="font-size: 15px; font-weight: 800; color: #fef08a;">📞 Farmer Toll-Free Helpline</h4>
+          <p style="font-size: 12px; color: #ffedd5;">National Support Center (Mon–Sat, 6:00 AM – 10:00 PM)</p>
+          <div style="font-size: 22px; font-weight: 900; color: #fff; letter-spacing: 1px;">1800-180-1551</div>
+        </div>
+        <a href="tel:18001801551" style="background: #22c55e; color: #052e16; border-radius: 30px; padding: 10px 18px; font-weight: 800; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+          <i class="fa-solid fa-phone"></i> Call Free
+        </a>
+      </div>
+
+      <!-- Help Options Grid -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; cursor: pointer;" onclick="playVoiceAudioHelp()">
+          <h5 style="color: #fff; font-size: 13px; margin-bottom: 4px;"><i class="fa-solid fa-volume-high" style="color: #34d399;"></i> Spoken Audio Guide</h5>
+          <p style="color: var(--text-muted); font-size: 11px;">Click to listen to step-by-step English voice instructions for logging in.</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; cursor: pointer;" onclick="openWhatsAppChat()">
+          <h5 style="color: #fff; font-size: 13px; margin-bottom: 4px;"><i class="fa-brands fa-whatsapp" style="color: #22c55e;"></i> WhatsApp Assistant</h5>
+          <p style="color: var(--text-muted); font-size: 11px;">Get instant assistance and help directly on WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Section in Plain English -->
+      <div style="background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 14px; border: 1px solid var(--glass-border);">
+        <h5 style="color: #fef08a; font-size: 13px; margin-bottom: 6px;">Frequently Asked Questions:</h5>
+        <ul style="font-size: 12px; color: #cbd5e1; line-height: 1.7; padding-left: 18px;">
+          <li><strong>How do farmers get the fair price?</strong> Farmers list their crops directly on KrishiSetu. Verified buyers place bids directly with 0% middleman cuts.</li>
+          <li><strong>Is registration free for farmers?</strong> Yes, crop listing and farmer account registration are 100% free.</li>
+          <li><strong>How do I login if I forgot my password?</strong> Select "Mobile OTP Login", enter your phone number, and type the 6-digit SMS code.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       5. Photo Viewer Modal (Enlarged Photo & Story)
+       ========================================================================== -->
+  <div class="modal-overlay" id="photoModal">
+    <div class="photo-modal-card">
+      <div class="modal-header-row" style="padding: 16px 20px; margin-bottom: 0;">
+        <h3 id="photoModalTitle">
+          <i class="fa-solid fa-image" style="color: #f59e0b;"></i> Farm Photo Gallery
+        </h3>
+        <button class="btn-close-modal" onclick="closePhotoViewer()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="photo-display-frame">
+        <img id="enlargedPhotoImg" src="" alt="Enlarged Farm Photo">
+      </div>
+
+      <div class="photo-display-footer">
+        <span id="photoModalCaption" style="font-size: 13px; color: #a7f3d0;"></span>
+        <button class="btn-demo-pill" onclick="nextPhoto()">
+          <span>Next Photo</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       6. Dashboard Redirection Modal (Simulation with Live Backend Data)
+       ========================================================================== -->
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="help-modal-content" style="max-width: 680px;">
+      <div class="dash-user-row">
+        <div class="dash-avatar-circle" id="dashAvatar">👨‍🌾</div>
+        <div>
+          <h2 id="dashWelcomeTitle" style="font-size: 22px;">Welcome Back!</h2>
+          <p id="dashUserTag" style="color: #34d399; font-size: 13px;">Verified Farmer Account • Local Mandi Zone 4</p>
+        </div>
+      </div>
+
+      <div class="dash-stats-grid">
+        <div class="dash-stat-item">
+          <h3 id="statValue1">₹1,84,500</h3>
+          <span id="statLabel1">Direct Farm Sales (Season)</span>
+        </div>
+        <div class="dash-stat-item">
+          <h3 id="statValue2">5 Active Bids</h3>
+          <span id="statLabel2">Direct Buyers Waiting</span>
+        </div>
+        <div class="dash-stat-item">
+          <h3 id="statValue3">+38% Profit</h3>
+          <span id="statLabel3">Extra Cash Over Mandi Middlemen</span>
+        </div>
+      </div>
+
+      <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; border-radius: 10px; padding: 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+        <i class="fa-solid fa-circle-check" style="font-size: 24px; color: #34d399;"></i>
+        <div>
+          <strong style="color: #fff; font-size: 14px;">Direct Bank DBT Account Linked</strong>
+          <p style="color: #a7f3d0; font-size: 12px;" id="dashBankInfo">State Bank of India • Account ending in **4921</p>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button class="btn-demo-pill" onclick="closeDashboardModal()">
+          <i class="fa-solid fa-arrow-left"></i> Return
+        </button>
+        <button class="btn-login-submit" style="width: auto; padding: 10px 22px;" onclick="enterDashboard()">
+          <span>Enter Full Marketplace</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       3D REALISTIC PORTAL LOGIN TELEPORTATION & AUTHENTICATION ANIMATION OVERLAY
+       ========================================================================== -->
+  <div class="portal-3d-overlay" id="portal3DAnimationOverlay">
+    <div class="portal-3d-tunnel" id="portal3DTunnel">
+      <!-- 3D Gyroscopic Hologram Rings -->
+      <div class="portal-3d-rings-wrap">
+        <div class="portal-ring ring-1"></div>
+        <div class="portal-ring ring-2"></div>
+        <div class="portal-ring ring-3"></div>
+        <div class="portal-core-icon" id="portal3DIcon">
+          <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+      </div>
+
+      <!-- Holographic HUD Card -->
+      <div class="portal-hud-card">
+        <div class="portal-hud-badge" id="portal3DBadge">
+          <i class="fa-solid fa-shield-halved"></i> KRISHISETU 3D SECURE GATEWAY
+        </div>
+        <h2 class="portal-hud-title" id="portal3DTitle">Entering Farmer Portal</h2>
+        <p class="portal-hud-sub" id="portal3DSub">Establishing Zero-Middleman Direct Farmgate Channel...</p>
+
+        <!-- Dynamic Laser Scanning Line & Progress Bar -->
+        <div class="portal-scan-container">
+          <div class="portal-scan-laser"></div>
+          <div class="portal-progress-bar" id="portal3DProgressBar"></div>
+        </div>
+
+        <!-- Telemetry Status Steps -->
+        <div class="portal-telemetry-steps">
+          <div class="portal-step-item active" id="portalStep1">
+            <i class="fa-solid fa-circle-check"></i> <span>Credential Authorization Passed</span>
+          </div>
+          <div class="portal-step-item" id="portalStep2">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> <span>Loading 3D Realistic Produce Engine...</span>
+          </div>
+          <div class="portal-step-item" id="portalStep3">
+            <i class="fa-regular fa-circle"></i> <span>Synchronizing APMC Mandi Live Reference Feeds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal (Create New Account) -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="help-modal-content" style="max-width: 520px;">
+      <div class="modal-header-row">
+        <h3>
+          <i class="fa-solid fa-user-plus" style="color: #10b981;"></i>
+          <span>Create New Account</span>
+        </h3>
+        <button class="btn-close-modal" onclick="closeRegisterModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleRegisterSubmit(event)">
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label class="form-label">I want to join as:</label>
+          <div class="role-selection-tabs" style="margin-bottom: 0;">
+            <button type="button" class="role-tab active" id="regRoleFarmer" onclick="selectRegRole('farmer')">
+              <i class="fa-solid fa-person-digging"></i>
+              <span>Farmer</span>
+              <span class="role-subtitle">Sell Crops</span>
+            </button>
+            <button type="button" class="role-tab" id="regRoleBuyer" onclick="selectRegRole('buyer')">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span>Buyer</span>
+              <span class="role-subtitle">Buy at Less Price</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-input" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPhone">Mobile Number (10 Digits)</label>
+          <input type="tel" id="regPhone" class="form-input" placeholder="e.g. 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regLocation">Location (City / State / Village)</label>
+          <input type="text" id="regLocation" class="form-input" placeholder="e.g. Mandya, Kolar, Nashik, Bangalore" required>
+        </div>
+
+        <!-- Farmer Land & KYC Document Fields (Shown when Farmer role selected) -->
+        <div id="regFarmerLandGroup" style="background:rgba(16,185,129,0.08); border:1px solid rgba(52,211,153,0.3); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:11.5px; font-weight:700; color:#34d399; margin-bottom:8px;">
+            <i class="fa-solid fa-file-contract"></i> Farmer Land Record & KYC (For Admin Verification)
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label class="form-label" for="regLandSurvey" style="font-size:11px;">Land Survey / RTC / Pahani No.</label>
+              <input type="text" id="regLandSurvey" class="form-input" placeholder="e.g. Sy. No. 142/2B">
+            </div>
+            <div>
+              <label class="form-label" for="regLandAcres" style="font-size:11px;">Farm Area (Acres)</label>
+              <input type="text" id="regLandAcres" class="form-input" placeholder="e.g. 3.5 Acres">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <div>
+              <label class="form-label" for="regKisanId" style="font-size:11px;">Kisan Card / Aadhaar Last 4</label>
+              <input type="text" id="regKisanId" class="form-input" placeholder="e.g. KCC-KA-1024">
+            </div>
+            <div>
+              <label class="form-label" for="regLandDocFile" style="font-size:11px;">Land RTC / Pahani Photo</label>
+              <input type="file" id="regLandDocFile" accept="image/*" class="form-input" style="padding:7px;" onchange="handleRegLandDocUpload(event)">
+            </div>
+          </div>
+          <input type="hidden" id="regLandDocBase64" value="">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Create Password</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Create a secure password" required>
+        </div>
+
+        <button type="submit" class="btn-login-submit" id="btnRegisterSubmit" style="margin-top: 10px;">
+          <span class="spinner-icon" id="regSpinner"></span>
+          <i class="fa-solid fa-check"></i>
+          <span id="regSubmitText">Create Account & Enter Marketplace</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Popup -->
+  <div class="toast-box" id="toastBox">
+    <i class="fa-solid fa-circle-info" id="toastIcon" style="font-size: 18px; color: var(--theme-color);"></i>
+    <div style="font-size: 13px;" id="toastText">Welcome to KrishiSetu</div>
+  </div>
+
+  <!-- ==========================================================================
+       7. JavaScript Application Logic & Three.js Background
+       ========================================================================== -->
+  <script>
+    /* State */
+    const appState = {
+      role: 'farmer',
+      authMode: 'password',
+      currentSlide: 0,
+      totalSlides: 4,
+      slideIntervalTime: 5500, // 5.5 seconds per photo
+      photoIndex: 0
+    };
+
+    /* Realistic Photos Data */
+    const photoData = [
+      {
+        title: "Farmer Direct Field Sales",
+        src: "https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=1200&q=80",
+        caption: "Local Indian farmers directly pricing their produce with zero intermediary commission."
+      },
+      {
+        title: "Fresh Farm Produce & Vegetables",
+        src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80",
+        caption: "High-grade tomatoes, vegetables, and wheat grain harvest ready for direct procurement."
+      },
+      {
+        title: "Modern Local Mandi Marketplace",
+        src: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
+        caption: "Golden harvest wheat fields connected directly to regional buyers and mandis."
+      }
+    ];
+
+    /* ==========================================================================
+       1. Automatic Seamless Background Photo Slideshow
+       ========================================================================== */
+    let slideTimer;
+
+    function initAutoBackgroundSlideshow() {
+      startSlideLoop();
+    }
+
+    function startSlideLoop() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        advanceSlide();
+      }, appState.slideIntervalTime);
+    }
+
+    function advanceSlide() {
+      const nextSlide = (appState.currentSlide + 1) % appState.totalSlides;
+      showSlideIndex(nextSlide);
+    }
+
+    function showSlideIndex(idx) {
+      for (let i = 0; i < appState.totalSlides; i++) {
+        const slide = document.getElementById(`bgSlide${i}`);
+        if (slide) slide.classList.remove('active');
+      }
+      document.querySelectorAll('.slide-dot').forEach(d => d.classList.remove('active'));
+
+      appState.currentSlide = idx;
+      const targetSlide = document.getElementById(`bgSlide${idx}`);
+      if (targetSlide) targetSlide.classList.add('active');
+
+      const dots = document.querySelectorAll('.slide-dot');
+      if (dots[idx]) dots[idx].classList.add('active');
+    }
+
+    function manualJumpSlide(idx) {
+      showSlideIndex(idx);
+      startSlideLoop();
+    }
+
+    /* ==========================================================================
+       2. Three.js 3D Floating Pollen & Foliage Particles (Realistic Depth)
+       ========================================================================== */
+    let scene, camera, renderer, particles;
+    let mouseX = 0, mouseY = 0;
+    let windowHalfX = window.innerWidth / 2;
+    let windowHalfY = window.innerHeight / 2;
+
+    function init3DParticles() {
+      const container = document.getElementById('canvas-container');
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 0, 8);
+
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      container.appendChild(renderer.domElement);
+
+      const particleCount = 280;
+      const geom = new THREE.BufferGeometry();
+      const pos = new Float32Array(particleCount * 3);
+      const cols = new Float32Array(particleCount * 3);
+
+      const goldColor = new THREE.Color(0xf59e0b);
+      const greenColor = new THREE.Color(0x34d399);
+      const amberColor = new THREE.Color(0xfbbf24);
+
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        pos[i] = (Math.random() - 0.5) * 24;
+        pos[i + 1] = (Math.random() - 0.5) * 16;
+        pos[i + 2] = (Math.random() - 0.5) * 18;
+
+        const rand = Math.random();
+        const col = rand > 0.6 ? goldColor : rand > 0.3 ? greenColor : amberColor;
+        cols[i] = col.r;
+        cols[i + 1] = col.g;
+        cols[i + 2] = col.b;
+      }
+
+      geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geom.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.12,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending
+      });
+
+      particles = new THREE.Points(geom, mat);
+      scene.add(particles);
+
+      window.addEventListener('resize', onWindowResize, { passive: true });
+      document.addEventListener('mousemove', onMouseMove, { passive: true });
+
+      animateParticles();
+    }
+
+    let targetRotY = 0, targetRotX = 0;
+    function animateParticles() {
+      requestAnimationFrame(animateParticles);
+
+      if (particles) {
+        const positions = particles.geometry.attributes.position.array;
+        for (let i = 1; i < positions.length; i += 3) {
+          positions[i] -= 0.008;
+          if (positions[i] < -8) positions[i] = 8;
+        }
+        particles.geometry.attributes.position.needsUpdate = true;
+        // Smooth lerp rotation for zero jitter or lag
+        particles.rotation.y += (targetRotY - particles.rotation.y) * 0.05;
+        particles.rotation.x += (targetRotX - particles.rotation.x) * 0.05;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function onWindowResize() {
+      windowHalfX = window.innerWidth / 2;
+      windowHalfY = window.innerHeight / 2;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onMouseMove(e) {
+      targetRotY = (e.clientX - windowHalfX) * 0.0003;
+      targetRotX = (e.clientY - windowHalfY) * 0.0002;
+    }
+
+    /* ==========================================================================
+       3. Role Switcher: Farmer / Buyer / Admin
+       ========================================================================== */
+    function switchRole(role) {
+      appState.role = role;
+
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById(role === 'farmer' ? 'tabFarmer' : role === 'buyer' ? 'tabBuyer' : 'tabAdmin');
+      if (activeTab) activeTab.classList.add('active');
+
+      const root = document.documentElement;
+      const labelId = document.getElementById('labelIdentifier');
+      const inputId = document.getElementById('loginId');
+      const iconId = document.getElementById('idIcon');
+      const btnText = document.getElementById('submitBtnText');
+      const adminGroup = document.getElementById('adminKeyGroup');
+
+      if (role === 'farmer') {
+        root.style.setProperty('--theme-color', 'var(--farmer-primary)');
+        root.style.setProperty('--theme-dark', 'var(--farmer-dark)');
+        root.style.setProperty('--theme-glow', 'var(--farmer-glow)');
+        labelId.textContent = "Farmer Mobile Number or User ID";
+        inputId.placeholder = "Enter 10-digit mobile number or ID";
+        iconId.className = "fa-solid fa-mobile-screen input-icon";
+        btnText.textContent = "Login as Farmer";
+        adminGroup.style.display = 'none';
+      } else if (role === 'buyer') {
+        root.style.setProperty('--theme-color', 'var(--buyer-primary)');
+        root.style.setProperty('--theme-dark', 'var(--buyer-dark)');
+        root.style.setProperty('--theme-glow', 'var(--buyer-glow)');
+        labelId.textContent = "Buyer Mobile Number or GSTIN / Trade ID";
+        inputId.placeholder = "Enter mobile number or trade license ID";
+        iconId.className = "fa-solid fa-cart-shopping input-icon";
+        btnText.textContent = "Login as Buyer";
+        adminGroup.style.display = 'none';
+      } else if (role === 'admin') {
+        root.style.setProperty('--theme-color', 'var(--admin-primary)');
+        root.style.setProperty('--theme-dark', 'var(--admin-dark)');
+        root.style.setProperty('--theme-glow', 'var(--admin-glow)');
+        labelId.textContent = "Official APMC Admin Email or ID";
+        inputId.placeholder = "Enter official admin email";
+        iconId.className = "fa-solid fa-user-shield input-icon";
+        btnText.textContent = "Login as Admin";
+        adminGroup.style.display = 'block';
+      }
+
+      // Smooth card bounce
+      const card = document.getElementById('loginCard');
+      card.style.transform = 'scale(0.98)';
+      setTimeout(() => { card.style.transform = 'scale(1)'; }, 150);
+    }
+
+    /* ==========================================================================
+       4. Auth Mode Toggle & 1-Click Autofill
+       ========================================================================== */
+    function switchAuthMode(mode) {
+      appState.authMode = mode;
+      const passBtn = document.getElementById('btnModePassword');
+      const otpBtn = document.getElementById('btnModeOtp');
+      const passGroup = document.getElementById('passwordGroup');
+      const otpGroup = document.getElementById('otpGroup');
+
+      if (mode === 'password') {
+        passBtn.classList.add('active');
+        otpBtn.classList.remove('active');
+        passGroup.style.display = 'block';
+        otpGroup.classList.remove('active');
+      } else {
+        passBtn.classList.remove('active');
+        otpBtn.classList.add('active');
+        passGroup.style.display = 'none';
+        otpGroup.classList.add('active');
+        showToast('SMS verification code sent to mobile', 'fa-mobile');
+        startOtpCountdown();
+      }
+    }
+
+    let otpCountdownInterval;
+    function startOtpCountdown() {
+      let seconds = 119;
+      const display = document.getElementById('otpCountdown');
+      clearInterval(otpCountdownInterval);
+      otpCountdownInterval = setInterval(() => {
+        seconds--;
+        if (seconds < 0) {
+          clearInterval(otpCountdownInterval);
+          display.textContent = "00:00";
+          return;
+        }
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        display.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function resendOtpCode() {
+      startOtpCountdown();
+      showToast('New 6-digit OTP code sent', 'fa-check-circle');
+    }
+
+    function handleOtpKey(input, index) {
+      if (input.value.length === 1 && index < 6) {
+        const next = document.querySelectorAll('.otp-box')[index];
+        if (next) next.focus();
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pass = document.getElementById('loginPass');
+      const eye = document.getElementById('passEyeIcon');
+      if (pass.type === 'password') {
+        pass.type = 'text';
+        eye.className = 'fa-solid fa-eye-slash';
+      } else {
+        pass.type = 'password';
+        eye.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function autoFillRole(role) {
+      switchRole(role);
+      const idInput = document.getElementById('loginId');
+      const passInput = document.getElementById('loginPass');
+
+      if (role === 'farmer') {
+        idInput.value = '9876543210';
+        passInput.value = 'farmer123';
+        showToast('Farmer demo credentials loaded', 'fa-person-digging');
+      } else if (role === 'buyer') {
+        idInput.value = '9811223344';
+        passInput.value = 'buyer2026';
+        showToast('Buyer demo credentials loaded', 'fa-cart-shopping');
+      } else if (role === 'admin') {
+        idInput.value = 'apmc.admin@nic.in';
+        passInput.value = 'adminPass!2026';
+        showToast('Admin demo credentials loaded', 'fa-user-shield');
+      }
+    }
+
+    /* ==========================================================================
+       5. Form Submission: Connects to Node.js Backend API
+       ========================================================================== */
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('btnSubmit');
+      const spinner = document.getElementById('submitSpinner');
+      const icon = document.getElementById('submitIcon');
+      const text = document.getElementById('submitBtnText');
+      const idVal = document.getElementById('loginId').value;
+      const passVal = document.getElementById('loginPass').value;
+
+      spinner.style.display = 'inline-block';
+      icon.style.display = 'none';
+      text.textContent = 'Verifying with Backend API...';
+      btn.disabled = true;
+
+      try {
+        let endpoint = '/api/auth/login';
+        let payload = {
+          role: appState.role,
+          identifier: idVal,
+          password: passVal
+        };
+
+        if (appState.authMode === 'otp') {
+          endpoint = '/api/auth/verify-otp';
+          payload = {
+            role: appState.role,
+            mobileNumber: idVal,
+            otp: '728419'
+          };
+        }
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('pendingAuthAlert').style.display = 'none';
+          spinner.style.display = 'none';
+          icon.className = 'fa-solid fa-circle-check';
+          icon.style.display = 'inline-block';
+          text.textContent = 'Verification Successful!';
+          showToast(`Welcome! Logged in as ${appState.role.toUpperCase()}`, 'fa-circle-check');
+          localStorage.setItem('krishiUser', JSON.stringify(result.user));
+          activeSessionUser = result.user;
+
+          setTimeout(() => {
+            btn.disabled = false;
+            text.textContent = `Login as ${appState.role.charAt(0).toUpperCase() + appState.role.slice(1)}`;
+            icon.className = 'fa-solid fa-arrow-right-to-bracket';
+            trigger3DPortalTransition(appState.role, result.user);
+          }, 600);
+        } else {
+          if (result.pendingApproval || result.approvalStatus === 'rejected') {
+            const box = document.getElementById('pendingAuthAlert');
+            box.innerHTML = `<i class="fa-solid fa-shield-halved" style="color:#fbbf24;"></i> <strong>APMC Admin Authorization Required:</strong> ${result.error}`;
+            box.style.display = 'block';
+          }
+          throw new Error(result.error || 'Authentication failed');
+        }
+      } catch (err) {
+        spinner.style.display = 'none';
+        icon.className = 'fa-solid fa-triangle-exclamation';
+        icon.style.display = 'inline-block';
+        text.textContent = 'Verification Failed';
+        btn.disabled = false;
+        showToast(err.message || 'Login error', 'fa-triangle-exclamation');
+      }
+    }
+
+    /* ==========================================================================
+       6. 3D Holographic Portal Teleportation Transition & Dashboard Actions
+       ========================================================================== */
+    function trigger3DPortalTransition(role, user) {
+      const overlay = document.getElementById('portal3DAnimationOverlay');
+      const tunnel = document.getElementById('portal3DTunnel');
+      const icon = document.getElementById('portal3DIcon');
+      const badge = document.getElementById('portal3DBadge');
+      const title = document.getElementById('portal3DTitle');
+      const sub = document.getElementById('portal3DSub');
+      const bar = document.getElementById('portal3DProgressBar');
+      const s1 = document.getElementById('portalStep1');
+      const s2 = document.getElementById('portalStep2');
+      const s3 = document.getElementById('portalStep3');
+
+      let targetUrl = '/farmer.html';
+      let themeColor = '#10b981';
+
+      if (role === 'buyer') {
+        targetUrl = '/buyer.html';
+        themeColor = '#38bdf8';
+        icon.innerHTML = '<i class="fa-solid fa-basket-shopping"></i>';
+        badge.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> CITIZEN BUYER DIRECT ROUTE';
+        title.textContent = `Entering Citizen Buyer Portal`;
+        sub.textContent = `Connecting direct farmgate produce at wholesale discount rates...`;
+        s2.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Synchronizing Farmgate Inventory & Cart...</span>';
+        s3.innerHTML = '<i class="fa-regular fa-circle"></i> <span>Initializing Zero-Commission Fresh Marketplace</span>';
+      } else if (role === 'admin') {
+        targetUrl = '/admin.html';
+        themeColor = '#fbbf24';
+        icon.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+        badge.innerHTML = '<i class="fa-solid fa-building-columns"></i> APMC REGULATORY COMMAND TOWER';
+        title.textContent = `Entering APMC Wholesale Regulatory Tower`;
+        sub.textContent = `Initializing Central Mandi surveillance, MSP floor audit & trade telemetry...`;
+        s2.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Loading APMC Mandi Surveillance 3D Engine...</span>';
+        s3.innerHTML = '<i class="fa-regular fa-circle"></i> <span>Establishing Secure Direct Farmer DBT Clearance Link</span>';
+      } else {
+        targetUrl = '/farmer.html';
+        themeColor = '#10b981';
+        icon.innerHTML = '<i class="fa-solid fa-wheat-awn"></i>';
+        badge.innerHTML = '<i class="fa-solid fa-tractor"></i> KISAN SEVA DIRECT ACCESS';
+        title.textContent = `Entering Farmer Direct Portal`;
+        sub.textContent = `Establishing direct farmgate channel — 0% middlemen commission...`;
+        s2.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Loading High-Resolution Crop Harvest Engine...</span>';
+        s3.innerHTML = '<i class="fa-regular fa-circle"></i> <span>Connecting State Mandi Floor Prices</span>';
+      }
+
+      // Reset states
+      document.documentElement.style.setProperty('--theme-color', themeColor);
+      tunnel.classList.remove('portal-teleport-warp');
+      bar.style.width = '0%';
+      s1.className = 'portal-step-item active';
+      s2.className = 'portal-step-item';
+      s3.className = 'portal-step-item';
+
+      // Open 3D Overlay
+      overlay.classList.add('active');
+
+      // Snappy, instantaneous progress & telemetry step transition
+      setTimeout(() => {
+        bar.style.width = '60%';
+        s2.className = 'portal-step-item active';
+        s2.querySelector('i').className = 'fa-solid fa-circle-check';
+      }, 150);
+
+      setTimeout(() => {
+        bar.style.width = '100%';
+        s3.className = 'portal-step-item active';
+        s3.querySelector('i').className = 'fa-solid fa-circle-check';
+      }, 350);
+
+      setTimeout(() => {
+        tunnel.classList.add('portal-teleport-warp');
+      }, 550);
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 750);
+    }
+
+    async function quick3DLaunch(role) {
+      selectRole(role);
+      let user = null;
+      try {
+        const id = role === 'farmer' ? '9876543210' : (role === 'buyer' ? '9811223344' : 'apmc.admin@nic.in');
+        const pass = role === 'farmer' ? 'farmer123' : (role === 'buyer' ? 'buyer2026' : 'adminPass!2026');
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role, identifier: id, password: pass })
+        });
+        const d = await res.json();
+        if (d.success && d.user) user = d.user;
+      } catch (e) { console.error(e); }
+
+      if (!user) {
+        user = { role, name: role === 'farmer' ? 'Sardar Gurpreet Singh' : (role === 'buyer' ? 'Amit Sharma' : 'Dr. V. K. Sharma') };
+      }
+      localStorage.setItem('krishiUser', JSON.stringify(user));
+      trigger3DPortalTransition(role, user);
+    }
+
+    function openDashboardModal(user) {
+      activeSessionUser = user;
+      const modal = document.getElementById('dashboardModal');
+      const avatar = document.getElementById('dashAvatar');
+      const title = document.getElementById('dashWelcomeTitle');
+      const tag = document.getElementById('dashUserTag');
+      const s1 = document.getElementById('statValue1');
+      const s1Label = document.getElementById('statLabel1');
+      const s2 = document.getElementById('statValue2');
+      const s2Label = document.getElementById('statLabel2');
+      const s3 = document.getElementById('statValue3');
+      const s3Label = document.getElementById('statLabel3');
+      const bankInfo = document.getElementById('dashBankInfo');
+
+      if (appState.role === 'farmer') {
+        avatar.textContent = '👨‍🌾';
+        title.textContent = `Welcome, ${user ? user.name : 'Farmer'}!`;
+        tag.textContent = `Verified Farmer Account • ${user ? user.location : 'Punjab Mandi Hub'}`;
+        s1.textContent = user ? user.seasonSalesTotal : '₹1,84,500';
+        s1Label.textContent = 'Direct Farm Sales (Season)';
+        s2.textContent = `${user ? user.activeBidsCount : 5} Active Inquiries`;
+        s2Label.textContent = 'Direct Buyers Waiting';
+        s3.textContent = '+38% Profit';
+        s3Label.textContent = 'Extra Cash Over Mandi Middlemen';
+        bankInfo.textContent = user ? user.dbtBankLinked : 'State Bank of India (Acc ending in **4921)';
+      } else if (appState.role === 'buyer') {
+        avatar.textContent = '🛒';
+        title.textContent = `Welcome, ${user ? user.name : 'Local Buyer'}!`;
+        tag.textContent = `Verified Direct Consumer • ${user ? user.location : 'Local Hub'}`;
+        s1.textContent = user ? user.savedTotal : '₹42,000 Saved';
+        s1Label.textContent = 'Direct Buying Savings';
+        s2.textContent = '100% Fresh';
+        s2Label.textContent = 'Direct Farmgate Quality';
+        s3.textContent = '45% Less';
+        s3Label.textContent = 'Compared to Supermarket Retail';
+        bankInfo.textContent = 'COD, UPI Direct & Escrow Protection Active';
+      } else {
+        avatar.textContent = '🛡️';
+        title.textContent = `${user ? user.name : 'APMC Central Admin'}`;
+        tag.textContent = 'Market Information System Controller';
+        s1.textContent = user ? user.monitoredMandisCount : '1,420 Mandis';
+        s1Label.textContent = 'Live Price Feeds Monitored';
+        s2.textContent = user ? user.dailyVolumeHandled : '₹42.8 Crore';
+        s2Label.textContent = 'Today\'s Total Agricultural Trade Volume';
+        s3.textContent = '100% Resolved';
+        s3Label.textContent = 'Dispute Redressal Rate';
+        bankInfo.textContent = 'Official e-NAM & APMC Government Portal Active';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function closeDashboardModal() {
+      document.getElementById('dashboardModal').classList.remove('open');
+    }
+
+    let activeSessionUser = null;
+
+    function enterDashboard() {
+      closeDashboardModal();
+      trigger3DPortalTransition(appState.role, activeSessionUser);
+    }
+
+    /* ==========================================================================
+       7. Photo Viewer Modal
+       ========================================================================== */
+    function openPhotoViewer(idx = 0) {
+      appState.photoIndex = idx;
+      const modal = document.getElementById('photoModal');
+      const img = document.getElementById('enlargedPhotoImg');
+      const title = document.getElementById('photoModalTitle');
+      const caption = document.getElementById('photoModalCaption');
+
+      const photo = photoData[appState.photoIndex % photoData.length];
+      title.innerHTML = `<i class="fa-solid fa-image" style="color: #f59e0b;"></i> ${photo.title}`;
+      img.src = photo.src;
+      caption.textContent = photo.caption;
+
+      modal.classList.add('open');
+    }
+
+    function nextPhoto() {
+      appState.photoIndex++;
+      openPhotoViewer(appState.photoIndex);
+    }
+
+    function closePhotoViewer() {
+      document.getElementById('photoModal').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       8. Registration Modal & Account Creation
+       ========================================================================== */
+    let regSelectedRole = 'farmer';
+
+    function handleNewRegistration(e) {
+      if (e) e.preventDefault();
+      document.getElementById('registerModal').classList.add('open');
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('registerModal').classList.remove('open');
+    }
+
+    function selectRegRole(role) {
+      regSelectedRole = role;
+      document.getElementById('regRoleFarmer').classList.toggle('active', role === 'farmer');
+      document.getElementById('regRoleBuyer').classList.toggle('active', role === 'buyer');
+      const landGrp = document.getElementById('regFarmerLandGroup');
+      if (landGrp) landGrp.style.display = role === 'farmer' ? 'block' : 'none';
+    }
+
+    function handleRegLandDocUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('regLandDocBase64').value = ev.target.result;
+        showToast('✅ Land document attached for Admin verification!', 'fa-file-check');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const phone = document.getElementById('regPhone').value;
+      const location = document.getElementById('regLocation').value;
+      const password = document.getElementById('regPassword').value;
+      const landSurveyNo = document.getElementById('regLandSurvey')?.value || '';
+      const landAreaAcres = document.getElementById('regLandAcres')?.value || '';
+      const kisanCardId = document.getElementById('regKisanId')?.value || '';
+      const landDocImage = document.getElementById('regLandDocBase64')?.value || '';
+
+      const btn = document.getElementById('btnRegisterSubmit');
+      const spinner = document.getElementById('regSpinner');
+      const text = document.getElementById('regSubmitText');
+
+      spinner.style.display = 'inline-block';
+      text.textContent = 'Creating Account...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            phone,
+            location,
+            password,
+            role: regSelectedRole,
+            landSurveyNo,
+            landAreaAcres,
+            kisanCardId,
+            landDocImage
+          })
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          spinner.style.display = 'none';
+          text.textContent = 'Create Account & Submit for Approval';
+          btn.disabled = false;
+
+          if (result.pendingApproval) {
+            closeRegisterModal();
+            const box = document.getElementById('pendingAuthAlert');
+            box.innerHTML = `<i class="fa-solid fa-clock" style="color:#fbbf24;"></i> <strong>Registration Submitted!</strong> ${result.message} <br><span style="color:#a7f3d0;">Mobile ID: <b>${result.user.phone}</b> • Once Admin approves you in the Admin Portal, you can sign in immediately.</span>`;
+            box.style.display = 'block';
+            document.getElementById('loginId').value = result.user.phone;
+            showToast(result.message, 'fa-clock');
+          } else {
+            showToast(result.message, 'fa-circle-check');
+            localStorage.setItem('krishiUser', JSON.stringify(result.user));
+            setTimeout(() => {
+              window.location.href = '/dashboard.html';
+            }, 800);
+          }
+        } else {
+          throw new Error(result.error || 'Failed to create account');
+        }
+      } catch (err) {
+        showToast(err.message, 'fa-triangle-exclamation');
+        spinner.style.display = 'none';
+        text.textContent = 'Create Account & Enter Marketplace';
+        btn.disabled = false;
+      }
+    }
+
+    /* ==========================================================================
+       9. Helpline & Support
+       ========================================================================== */
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('open');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.remove('open');
+    }
+
+    function playVoiceAudioHelp() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance("Welcome to the Local Farmer Marketing Information System. Choose your role as Farmer, Buyer, or Admin. Enter your mobile number and password, or use quick mobile OTP to login.");
+        msg.rate = 0.95;
+        window.speechSynthesis.speak(msg);
+        showToast('Playing spoken audio guide...', 'fa-volume-high');
+      } else {
+        showToast('Audio guide not supported in this browser', 'fa-triangle-exclamation');
+      }
+    }
+
+    function openWhatsAppChat() {
+      showToast('Opening WhatsApp support (+91 1800-180-1551)...', 'fa-whatsapp');
+      window.open('https://api.whatsapp.com/send?phone=9118001801551&text=Hello%20I%20need%20help%20with%20Local%20Farmer%20App', '_blank');
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      showToast('Password reset link sent to your registered mobile number', 'fa-key');
+    }
+
+    /* Toast */
+    let toastTimeout;
+    function showToast(msg, iconClass = 'fa-circle-info') {
+      const toast = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastText');
+
+      icon.className = `fa-solid ${iconClass}`;
+      text.textContent = msg;
+
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    /* Initialize on DOM Ready */
+    window.addEventListener('DOMContentLoaded', () => {
+      initAutoBackgroundSlideshow();
+      init3DParticles();
+      switchRole('farmer');
+    });
+  </script>
+  <script src="/i18n.js"></script>
+  <script src="/chatbot.js"></script>
+</body>
+</html>

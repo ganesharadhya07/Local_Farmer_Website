@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to Your Portal | KrishiSetu</title>
+  <script>
+    // Automatic Role Routing
+    (function routeUser() {
+      try {
+        const stored = localStorage.getItem('krishiUser');
+        if (!stored) {
+          window.location.href = '/login.html';
+          return;
+        }
+        const user = JSON.parse(stored);
+        if (user.role === 'buyer') {
+          window.location.href = '/buyer.html';
+        } else if (user.role === 'admin') {
+          window.location.href = '/admin.html';
+        } else {
+          window.location.href = '/farmer.html';
+        }
+      } catch (e) {
+        window.location.href = '/login.html';
+      }
+    })();
+  </script>
+</head>
+<body style="background: #060c08; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
+  <div style="text-align: center;">
+    <h2>Redirecting to your dedicated portal...</h2>
+    <p style="color: #94a3b8;">Please wait a moment.</p>
+  </div>
+</body>
+</html>

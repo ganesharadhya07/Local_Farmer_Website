@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APMC Admin Control Tower | KrishiSetu</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #10b981;
+      --gold: #fbbf24;
+      --accent-red: #f87171;
+      --accent-blue: #38bdf8;
+      --bg-dark: #060c08;
+      --card-bg: rgba(16, 26, 19, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+      --text-light: #cbd5e1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: portal3DEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes portal3DEnter {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Top Sticky Navigation (Strictly Admin - NO FARMER/BUYER TABS) */
+    .market-header {
+      background: rgba(8, 15, 10, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 12px 24px;
+    }
+
+    .header-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 11px;
+      color: #fca5a5;
+      font-weight: 400;
+    }
+
+    .header-badge {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #f87171;
+      color: #f87171;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+
+    .user-avatar-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f87171;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-logout:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    /* Realistic APMC 3D Photo Backdrop & Showcase */
+    .apmc-hero-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 480px;
+      border-radius: 26px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.15);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      background: #06100a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-photo-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.6s ease-in-out, opacity 0.4s ease;
+      filter: brightness(0.92) contrast(1.12) saturate(1.2);
+      z-index: 1;
+    }
+
+    .apmc-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.08) 0%, rgba(6, 18, 12, 0.55) 75%),
+                  linear-gradient(135deg, rgba(6, 12, 8, 0.82) 0%, rgba(6, 78, 59, 0.32) 50%, rgba(4, 25, 16, 0.88) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      padding: 36px 36px 20px 36px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    /* 3D Realistic APMC Photo Clips Strip */
+    .apmc-clips-strip {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 0 34px 28px 34px;
+    }
+
+    .apmc-3d-clip-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      background: rgba(8, 18, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: perspective(600px) rotateX(1deg) translateY(0);
+      display: flex;
+      flex-direction: column;
+    }
+    .apmc-3d-clip-card:hover {
+      transform: perspective(600px) rotateX(0deg) translateY(-4px) scale(1.02);
+      border-color: #38bdf8;
+      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.25);
+    }
+    .apmc-3d-clip-card.active {
+      border-color: #10b981;
+      transform: perspective(600px) rotateX(0deg) translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.35);
+    }
+    .apmc-clip-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 96px;
+      overflow: hidden;
+    }
+    .apmc-clip-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .apmc-3d-clip-card:hover .apmc-clip-img-wrap img {
+      transform: scale(1.08);
+    }
+    .apmc-clip-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .apmc-clip-meta {
+      padding: 10px 12px;
+    }
+    .apmc-clip-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+      font-family: 'Outfit', sans-serif;
+    }
+    .apmc-clip-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    @media (max-width: 992px) {
+      .apmc-clips-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .apmc-clips-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-title-wrap h1 {
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+    }
+    .hero-tagline {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Prominent Refresh Portal Data Button */
+    .btn-admin-refresh {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    }
+    .btn-admin-refresh:hover {
+      background: #38bdf8;
+      color: #032b17;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Floating Real-Time Trade Telemetry Pill */
+    .telemetry-floating-pill {
+      position: absolute;
+      bottom: 16px;
+      left: 24px;
+      z-index: 6;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 30px;
+      padding: 7px 18px;
+      font-size: 11.5px;
+      color: #38bdf8;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Produce items bought badge */
+    .badge-item-bought {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin: 2px;
+    }
+
+    .btn-inspect-buyer {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-inspect-buyer:hover {
+      background: #38bdf8;
+      color: #032b17;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Inspection Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #0c1610;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      max-height: 90vh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .btn-inspect-farmer {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--primary);
+      color: #34d399;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-inspect-farmer:hover {
+      background: var(--primary);
+      color: #032b17;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .crop-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 11px;
+      color: #e2e8f0;
+      margin: 2px;
+    }
+
+    .admin-title-wrap h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .clearance-badge {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #f87171;
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--text-light);
+      max-width: 760px;
+      line-height: 1.5;
+    }
+
+    /* Container */
+    .market-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* 4 Stat Cards */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .admin-stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .admin-stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .admin-stat-icon.gold { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .admin-stat-icon.blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .admin-stat-icon.red { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    .admin-stat-data h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .admin-stat-data p { font-size: 12px; color: var(--text-muted); }
+
+    /* Admin Navigation Tabs */
+    .admin-tab-nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .admin-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .admin-tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .admin-tab-btn.active {
+      background: #f87171;
+      color: #000;
+      border-color: #f87171;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .custom-table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .custom-table th {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 14px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .custom-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .verified-shield-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .verified-buyer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .admin-stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .admin-stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="market-header">
+    <div class="header-wrap">
+      <a href="/login.html" class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-title">
+          KrishiSetu
+          <span>APMC Central Regulatory Control Tower</span>
+        </div>
+      </a>
+
+      <div class="header-badge">
+        <i class="fa-solid fa-lock"></i> Central Admin Mode
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-admin-refresh" onclick="openAdminEditProfileModal()" title="Edit Admin Details & Phone" style="background: rgba(56, 189, 248, 0.15); border: 1.5px solid #38bdf8; color: #38bdf8;">
+          <i class="fa-solid fa-user-pen"></i> Edit Profile
+        </button>
+
+        <div class="user-pill" onclick="openAdminEditProfileModal()" style="cursor: pointer;" title="Click to Edit Profile">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" id="topAvatarImg" class="user-avatar-img" alt="Admin">
+          <span style="font-size: 13px; font-weight: 600;" id="topAdminName">Dr. V. K. Sharma (APMC Director)</span>
+        </div>
+
+        <button class="btn-logout" onclick="handleLogout()" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="market-container">
+
+    <!-- =========================================================================
+         REALISTIC APMC WHOLESALE MANDI 3D PHOTO CLIPS & SURVEILLANCE HERO
+         ========================================================================= -->
+    <div class="apmc-hero-wrapper" style="margin-top: 20px;">
+      <!-- High-Definition Realistic APMC Photo Backdrop -->
+      <div id="heroPhotoBackdrop" class="hero-photo-backdrop" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80');"></div>
+
+      <div class="apmc-hero-overlay"></div>
+
+      <!-- Top Title & Stats Row -->
+      <div class="hero-content">
+        <div class="admin-title-wrap">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
+            <h1 style="margin: 0; font-size: 26px; font-weight: 800; font-family: 'Outfit', sans-serif;" data-i18n="admin_hero_badge">
+              APMC Central Regulatory Control Tower
+            </h1>
+            <span class="clearance-badge"><i class="fa-solid fa-shield-check"></i> CENTRAL APMC CLEARANCE</span>
+          </div>
+          <p class="hero-tagline">
+            Central regulatory surveillance tower: Real-time APMC Mandi price oversight, direct farm-gate produce inspection, citizen buyer order tracking, and 100% DBT direct farmer disbursements.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <div style="background: rgba(0,0,0,0.65); backdrop-filter: blur(10px); border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 120px;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #34d399;">100% Direct</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Zero Broker Middlemen</div>
+          </div>
+          <div style="background: rgba(0,0,0,0.65); backdrop-filter: blur(10px); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 120px;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #38bdf8;">₹3.20 Lakh+</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Buyer Savings Delivered</div>
+          </div>
+          <div style="background: rgba(0,0,0,0.65); backdrop-filter: blur(10px); border: 1px solid rgba(251,191,36,0.3); border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 120px;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #fbbf24;">DBT Active</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Instant Bank Settlement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Realistic 3D APMC Photo Clips Strip -->
+      <div class="apmc-clips-strip">
+        <div class="apmc-3d-clip-card active" id="apmcClip0" onclick="selectApmcClip(0)" title="Click to view Central Mandi Yard">
+          <div class="apmc-clip-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Mandi Yard">
+            <span class="apmc-clip-badge"><i class="fa-solid fa-building-wheat"></i> APMC Yard</span>
+          </div>
+          <div class="apmc-clip-meta">
+            <div class="apmc-clip-title">Central Mandi Auction Yard</div>
+            <div class="apmc-clip-sub">Direct farm produce wholesale auction & price bidding</div>
+          </div>
+        </div>
+
+        <div class="apmc-3d-clip-card" id="apmcClip1" onclick="selectApmcClip(1)" title="Click to view Quality Assay">
+          <div class="apmc-clip-img-wrap">
+            <img src="https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=400&q=80" alt="Quality Assay">
+            <span class="apmc-clip-badge"><i class="fa-solid fa-scale-balanced"></i> Quality Assay</span>
+          </div>
+          <div class="apmc-clip-meta">
+            <div class="apmc-clip-title">Produce Quality & Weighment</div>
+            <div class="apmc-clip-sub">Certified digital scales & Grade-A quality assurance</div>
+          </div>
+        </div>
+
+        <div class="apmc-3d-clip-card" id="apmcClip2" onclick="selectApmcClip(2)" title="Click to view Cold-Chain Logistics">
+          <div class="apmc-clip-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80" alt="Logistics Bay">
+            <span class="apmc-clip-badge"><i class="fa-solid fa-truck-fast"></i> Cold Logistics</span>
+          </div>
+          <div class="apmc-clip-meta">
+            <div class="apmc-clip-title">Cold-Chain Direct Dispatch</div>
+            <div class="apmc-clip-sub">Refrigerated transit straight to buyer fulfillment hubs</div>
+          </div>
+        </div>
+
+        <div class="apmc-3d-clip-card" id="apmcClip3" onclick="selectApmcClip(3)" title="Click to view DBT Escrow Settlement">
+          <div class="apmc-clip-img-wrap">
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=400&q=80" alt="DBT Settlement">
+            <span class="apmc-clip-badge"><i class="fa-solid fa-shield-halved"></i> DBT Escrow</span>
+          </div>
+          <div class="apmc-clip-meta">
+            <div class="apmc-clip-title">Instant DBT Bank Clearance</div>
+            <div class="apmc-clip-sub">100% direct escrow payment with zero middlemen cut</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Live Telemetry Badge -->
+      <div class="telemetry-floating-pill">
+        <i class="fa-solid fa-circle" style="color: #10b981; font-size: 8px; animation: pulse 1.5s infinite;"></i>
+        <span id="telemetryTickerText">Live APMC Dispatch: 100% Farmers Verified • DBT Escrow Online</span>
+      </div>
+    </div>
+
+    <!-- 4 Admin Stat Cards -->
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-tractor"></i></div>
+        <div class="admin-stat-data">
+          <h4 id="adminFarmersCount">142</h4>
+          <p>Verified Local Farmers</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon blue"><i class="fa-solid fa-users"></i></div>
+        <div class="admin-stat-data">
+          <h4 id="adminBuyersCount">385</h4>
+          <p>Registered Household Buyers</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon gold"><i class="fa-solid fa-weight-hanging"></i></div>
+        <div class="admin-stat-data">
+          <h4 id="adminStockWeight">17,780 Kg</h4>
+          <p>Fresh Produce in Stock</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon red"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="admin-stat-data">
+          <h4 id="adminGmvVolume">₹1,85,700</h4>
+          <p>Direct Trade Volume</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         ADMIN AUTHORIZATION DESK (APPROVE FARMERS & CONSUMERS + LIVE SEARCH)
+         ========================================================================= -->
+    <div id="adminVerificationSection" style="background: rgba(12, 22, 16, 0.9); border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 20px; padding: 20px 22px; margin: 22px 0; box-shadow: 0 14px 35px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:18px; font-weight:800; color:#fff; display:flex; align-items:center; gap:9px;">
+            <i class="fa-solid fa-user-shield" style="color:#fbbf24;"></i>
+            <span data-i18n="admin_verify_title">Farmer & Consumer Verification Authorization Desk</span>
+            <span id="pendingVerifyBadge" style="background:rgba(245,158,11,0.2); border:1px solid rgba(251,191,36,0.5); color:#fbbf24; font-size:11px; padding:3px 10px; border-radius:999px;">0 Pending</span>
+          </h3>
+          <p style="font-size:12px; color:#94a3b8; margin-top:3px;">Only APMC Admin-authorized Farmers and Consumers/Buyers can access the marketplace. Search any user below to approve or revoke.</p>
+        </div>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="admin-tab-btn active" onclick="setVerifyFilter('all', this)">All Users</button>
+          <button type="button" class="admin-tab-btn" onclick="setVerifyFilter('pending', this)">⏳ Pending Only</button>
+          <button type="button" class="admin-tab-btn" onclick="setVerifyFilter('farmer', this)">🚜 Farmers</button>
+          <button type="button" class="admin-tab-btn" onclick="setVerifyFilter('buyer', this)">🛒 Consumers</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <input type="text" id="adminVerifySearchInput" data-i18n-placeholder="admin_search_placeholder" placeholder="Search farmer or consumer by name, phone, city, or ID..." oninput="loadVerificationDirectory()" style="flex:1; min-width:240px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.16); color:#fff; padding:10px 14px; border-radius:10px; font-size:13px;">
+        <button type="button" onclick="loadVerificationDirectory()" class="btn-admin-refresh">🔍 Search Directory</button>
+      </div>
+
+      <div id="adminVerificationGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap:12px;"></div>
+    </div>
+
+    <!-- Admin Sub Tabs: Check What Farmers and Buyers Have -->
+    <div class="admin-tab-nav" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('farmers', this)">
+          <i class="fa-solid fa-tractor"></i> All Farmers Directory & Holdings
+        </button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('buyers', this)">
+          <i class="fa-solid fa-users"></i> All Buyers Directory & Orders
+        </button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('inventory', this)">
+          <i class="fa-solid fa-boxes-stacked"></i> Full Crop Inventory Trading
+        </button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('surveillance', this)">
+          <i class="fa-solid fa-scale-balanced"></i> Mandi Price Regulation & MSP
+        </button>
+      </div>
+
+      <!-- Prominent Refresh Portal Data Button -->
+      <button onclick="refreshAdminData(this)" class="btn-admin-refresh">
+        <i class="fa-solid fa-arrows-rotate"></i> Refresh Portal Data
+      </button>
+    </div>
+
+    <!-- Sub Tab 1: Farmers Directory & What They Have -->
+    <div id="adminFarmersTab" class="admin-tab-pane">
+      <div class="custom-table-wrap">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Farmer Avatar & Name</th>
+              <th>Verified Kisan ID</th>
+              <th>Contact Phone</th>
+              <th>Farm Address / Village</th>
+              <th>Items Currently Selling</th>
+              <th>Total Stock</th>
+              <th>Total Holdings Valuation</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminFarmersTableBody">
+            <!-- Populated via loadAdminFarmers() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sub Tab 2: Buyers Directory (What They Buy in it) -->
+    <div id="adminBuyersTab" class="admin-tab-pane" style="display: none;">
+      <div class="custom-table-wrap">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Buyer Avatar & Name</th>
+              <th>Verified ID & Phone</th>
+              <th>Delivery Address</th>
+              <th>What They Buy (Purchased Items)</th>
+              <th>Direct Purchases</th>
+              <th>Total Saved</th>
+              <th>Detailed Inspection</th>
+            </tr>
+          </thead>
+          <tbody id="adminBuyersTableBody">
+            <!-- Populated via loadAdminBuyers() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sub Tab 3: Full Produce Inventory -->
+    <div id="adminInventoryTab" class="admin-tab-pane" style="display: none;">
+      <div class="custom-table-wrap">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Crop Name</th>
+              <th>Farmer & Farm Address</th>
+              <th>Contact Phone</th>
+              <th>Available Stock</th>
+              <th>Farm Price</th>
+              <th>City Retail Price</th>
+              <th>Verification Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminInventoryTableBody">
+            <!-- Populated via loadAdminInventory() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sub Tab 4: Mandi Price Regulation -->
+    <div id="adminSurveillanceTab" class="admin-tab-pane" style="display: none;">
+      <div class="custom-table-wrap">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Produce Name</th>
+              <th>Category</th>
+              <th>Govt Mandi MSP Rate</th>
+              <th>Farmer Direct Price</th>
+              <th>City Supermarket Price</th>
+              <th>Buyer Discount %</th>
+              <th>Surveillance Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminPriceRegulationTableBody">
+            <!-- Populated via loadAdminRegulationTable() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- APMC Mandi Network & Google Maps Command View -->
+    <div id="mandiMapMount"></div>
+
+  </main>
+
+  <!-- Farmer & Consumer Profile, Land Documents & KYC Authorization Modal -->
+  <div class="modal-overlay" id="userVerificationModal" onclick="if(event.target === this) closeUserVerificationModal()">
+    <div class="modal-box" style="max-width: 720px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #fbbf24; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-file-shield"></i> Profile, Land Records & KYC Verification
+        </h3>
+        <button onclick="closeUserVerificationModal()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+      <div class="modal-body" id="userVerificationModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Complete Farmer Holdings & Produced Crops Inspection Modal -->
+  <div class="modal-overlay" id="farmerHoldingsModal" onclick="if(event.target === this) closeFarmerHoldingsModal()">
+    <div class="modal-box" style="max-width: 880px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #34d399; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-tractor"></i> Farmer Crop Holdings & Live Produce Inspection
+        </h3>
+        <button onclick="closeFarmerHoldingsModal()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="modal-body" id="farmerHoldingsModalBody">
+        <!-- Injected dynamically via openFarmerHoldingModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Buyer Details & What They Buy Inspection Modal -->
+  <div class="modal-overlay" id="buyerInspectionModal" onclick="if(event.target === this) closeBuyerInspectionModal()">
+    <div class="modal-box" style="max-width: 900px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-basket-shopping"></i> Buyer Profile & All Purchased Items Inspection
+        </h3>
+        <button onclick="closeBuyerInspectionModal()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="modal-body" id="buyerInspectionModalBody">
+        <!-- Injected dynamically via openBuyerInspectionModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit APMC Director Profile Modal -->
+  <div class="modal-overlay" id="adminEditProfileModal">
+    <div class="modal-box" style="max-width: 580px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-user-pen"></i> Edit APMC Administrator Profile & Details
+        </h3>
+        <button onclick="closeAdminEditProfileModal()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 24px;">
+        <form onsubmit="saveAdminProfile(event)">
+          <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 14px;">
+            <img id="editAdminAvatarPreview" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8;" alt="Admin Avatar">
+            <div style="flex: 1;">
+              <label style="font-size: 12px; color: #bae6fd; display: block; margin-bottom: 4px;">Profile Photo URL</label>
+              <input type="url" id="editAdminAvatar" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12.5px;" placeholder="https://..." oninput="document.getElementById('editAdminAvatarPreview').src = this.value || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80'">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Director / Officer Full Name</label>
+            <input type="text" id="editAdminName" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. Dr. V. K. Sharma">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Official Phone / Hotline</label>
+              <input type="tel" id="editAdminPhone" required style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. 18001801551">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Clearance ID</label>
+              <input type="text" id="editAdminClearance" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;" placeholder="e.g. APMC-GOV-001">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label style="font-size: 12px; font-weight: 600; color: #bae6fd; display: block; margin-bottom: 6px;">Directorate Office Address / Location</label>
+            <textarea id="editAdminAddress" rows="2" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13px; resize: vertical;" placeholder="e.g. Ministry of Agriculture, Krishi Bhawan, New Delhi - 110001"></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="button" onclick="closeAdminEditProfileModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px 18px; border-radius: 10px; cursor: pointer;">Cancel</button>
+            <button type="submit" id="btnSaveAdminProfile" style="background: #38bdf8; border: none; color: #032b17; font-weight: 700; padding: 10px 24px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(56,189,248,0.4);">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile Details
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeAdmin = null;
+    let referencePrices = [];
+    let currentAdminVideoSpeed = 1;
+    let allFarmersList = [];
+    let allBuyersList = [];
+    function checkAdminSession() {
+      const stored = localStorage.getItem('krishiUser');
+      if (stored) {
+        try { activeAdmin = JSON.parse(stored); } catch (e) { activeAdmin = null; }
+      }
+
+      if (!activeAdmin || activeAdmin.role !== 'admin') {
+        activeAdmin = {
+          name: 'Dr. V. K. Sharma (APMC Joint Director)',
+          role: 'admin',
+          phone: '18001801551',
+          verifiedId: 'APMC-GOV-001',
+          officeAddress: 'Ministry of Agriculture, Krishi Bhawan, New Delhi - 110001',
+          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80'
+        };
+      }
+
+      document.getElementById('topAdminName').textContent = activeAdmin.name;
+      if (activeAdmin.avatar) {
+        document.getElementById('topAvatarImg').src = activeAdmin.avatar;
+      }
+
+      setupApmcPhotoSlideshow();
+      loadAdminStats();
+      loadAdminFarmers();
+      loadVerificationDirectory();
+    }
+
+    function openAdminEditProfileModal() {
+      if (!activeAdmin) return;
+      document.getElementById('editAdminName').value = activeAdmin.name || '';
+      document.getElementById('editAdminPhone').value = activeAdmin.phone || '';
+      document.getElementById('editAdminClearance').value = activeAdmin.verifiedId || activeAdmin.accessClearance || 'APMC-GOV-001';
+      document.getElementById('editAdminAddress').value = activeAdmin.officeAddress || activeAdmin.location || '';
+      const avatarUrl = activeAdmin.avatar || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80';
+      document.getElementById('editAdminAvatar').value = avatarUrl;
+      document.getElementById('editAdminAvatarPreview').src = avatarUrl;
+      document.getElementById('adminEditProfileModal').classList.add('open');
+    }
+
+    function closeAdminEditProfileModal() {
+      document.getElementById('adminEditProfileModal').classList.remove('open');
+    }
+
+    async function saveAdminProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveAdminProfile');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+      btn.disabled = true;
+
+      const payload = {
+        role: 'admin',
+        originalPhone: activeAdmin.phone || activeAdmin.id,
+        name: document.getElementById('editAdminName').value.trim(),
+        phone: document.getElementById('editAdminPhone').value.trim(),
+        accessClearance: document.getElementById('editAdminClearance').value.trim(),
+        officeAddress: document.getElementById('editAdminAddress').value.trim(),
+        avatar: document.getElementById('editAdminAvatar').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/profile/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (d.success && d.user) {
+          activeAdmin = { ...activeAdmin, ...d.user };
+          localStorage.setItem('krishiUser', JSON.stringify(activeAdmin));
+          document.getElementById('topAdminName').textContent = activeAdmin.name;
+          if (activeAdmin.avatar) {
+            document.getElementById('topAvatarImg').src = activeAdmin.avatar;
+          }
+          closeAdminEditProfileModal();
+          alert('✓ APMC Administrator profile details updated successfully!');
+        } else {
+          alert('Error: ' + (d.error || 'Failed to update profile'));
+        }
+      } catch (err) {
+        console.error(err);
+        // Fallback update in localStorage
+        activeAdmin = { ...activeAdmin, ...payload };
+        localStorage.setItem('krishiUser', JSON.stringify(activeAdmin));
+        document.getElementById('topAdminName').textContent = activeAdmin.name;
+        if (activeAdmin.avatar) {
+          document.getElementById('topAvatarImg').src = activeAdmin.avatar;
+        }
+        closeAdminEditProfileModal();
+        alert('✓ Profile updated locally in active session!');
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // REALISTIC APMC WHOLESALE MANDI 3D PHOTO CLIPS LOGIC
+    // =========================================================================
+    const APMC_PHOTO_CLIPS = [
+      {
+        id: 'mandi-auction',
+        title: 'Central Mandi Wholesale Yard',
+        badge: '🏛️ Mandi Yard',
+        photo: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80',
+        ticker: 'Live Mandi Wholesale Auction: 100% Farmers Verified • DBT Escrow Online'
+      },
+      {
+        id: 'quality-assay',
+        title: 'Produce Quality Assay & Weighment',
+        badge: '⚖️ Quality Assay',
+        photo: 'https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=1600&q=80',
+        ticker: 'Quality Assay Testing: Grade-A Certification Verified on Digital Scales'
+      },
+      {
+        id: 'cold-chain',
+        title: 'Cold-Chain & Buyer Logistics Bay',
+        badge: '🚛 Cold Logistics',
+        photo: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80',
+        ticker: 'Express Cold-Chain Logistics: Refrigerated Trucks Dispatched to Buyer Hubs'
+      },
+      {
+        id: 'dbt-settlement',
+        title: 'Instant DBT Farmer Bank Settlement',
+        badge: '💳 DBT Escrow',
+        photo: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1600&q=80',
+        ticker: 'Instant DBT Bank Clearance: ₹3.20 Lakh+ Direct Farmer Payouts Settled'
+      }
+    ];
+
+    let currentApmcClipIdx = 0;
+    let apmcSlideshowTimer = null;
+
+    function selectApmcClip(index) {
+      if (index < 0 || index >= APMC_PHOTO_CLIPS.length) return;
+      currentApmcClipIdx = index;
+      const clip = APMC_PHOTO_CLIPS[index];
+
+      const backdrop = document.getElementById('heroPhotoBackdrop');
+      if (backdrop) {
+        backdrop.style.opacity = '0.4';
+        setTimeout(() => {
+          backdrop.style.backgroundImage = `url('${clip.photo}')`;
+          backdrop.style.opacity = '1';
+        }, 150);
+      }
+
+      for (let i = 0; i < APMC_PHOTO_CLIPS.length; i++) {
+        const card = document.getElementById('apmcClip' + i);
+        if (card) {
+          if (i === index) card.classList.add('active');
+          else card.classList.remove('active');
+        }
+      }
+
+      const ticker = document.getElementById('telemetryTickerText');
+      if (ticker) ticker.textContent = clip.ticker;
+    }
+
+    function setupApmcPhotoSlideshow() {
+      if (apmcSlideshowTimer) clearInterval(apmcSlideshowTimer);
+      apmcSlideshowTimer = setInterval(() => {
+        if (!document.hidden) {
+          const nextIdx = (currentApmcClipIdx + 1) % APMC_PHOTO_CLIPS.length;
+          selectApmcClip(nextIdx);
+        }
+      }, 6000);
+    }
+
+    function switchAdminTab(tabName, btn) {
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.admin-tab-pane').forEach(p => p.style.display = 'none');
+      if (tabName === 'farmers') {
+        document.getElementById('adminFarmersTab').style.display = 'block';
+        loadAdminFarmers();
+      } else if (tabName === 'buyers') {
+        document.getElementById('adminBuyersTab').style.display = 'block';
+        loadAdminBuyers();
+      } else if (tabName === 'inventory') {
+        document.getElementById('adminInventoryTab').style.display = 'block';
+        loadAdminInventory();
+      } else if (tabName === 'surveillance') {
+        document.getElementById('adminSurveillanceTab').style.display = 'block';
+        loadAdminRegulationTable();
+      }
+    }
+
+    async function loadAdminStats() {
+      try {
+        const res = await fetch('/api/admin/stats');
+        const data = await res.json();
+        if (data.success && data.stats) {
+          document.getElementById('adminFarmersCount').textContent = data.stats.totalFarmers;
+          document.getElementById('adminBuyersCount').textContent = data.stats.totalBuyers;
+          document.getElementById('adminStockWeight').textContent = `${data.stats.totalProduceStockKg.toLocaleString('en-IN')} Kg`;
+          document.getElementById('adminGmvVolume').textContent = `₹${data.stats.totalGmvRupees.toLocaleString('en-IN')}`;
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function refreshAdminData(btn) {
+      const icon = btn ? btn.querySelector('i') : null;
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        await Promise.all([
+          loadAdminStats(),
+          loadAdminFarmers(),
+          loadAdminBuyers(),
+          loadAdminInventory(),
+          loadAdminRegulationTable()
+        ]);
+        showToast('🔄 APMC Live Regulatory Data & Wholesale Holdings Refreshed!');
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 600);
+      }
+    }
+
+    // Load All Farmers with Every Item They Are Selling
+    async function loadAdminFarmers() {
+      const tbody = document.getElementById('adminFarmersTableBody');
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #a7f3d0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading verified farmers & holdings...</td></tr>';
+
+      try {
+        const res = await fetch('/api/admin/farmers');
+        const data = await res.json();
+        if (data.success && data.farmers) {
+          allFarmersList = data.farmers;
+          tbody.innerHTML = '';
+
+          data.farmers.forEach(f => {
+            const tr = document.createElement('tr');
+            tr.style.cursor = 'pointer';
+
+            // Show clickable badges for every item they sell
+            const cropPills = (f.crops && f.crops.length > 0)
+              ? f.crops.map(c => `
+                  <span class="crop-badge-pill" title="${c.name}: ${c.stockAvailableKg} Kg at ₹${c.farmPricePerKg}/Kg">
+                    ${c.icon || '🌾'} ${c.name}: <strong>${c.stockAvailableKg} Kg</strong>
+                  </span>
+                `).join('')
+              : '<span style="color: var(--text-muted); font-size: 11px;">No crops active</span>';
+
+            tr.innerHTML = `
+              <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <img src="${f.avatar || 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=100&q=80'}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);" alt="${f.name}">
+                  <div>
+                    <strong style="color: #fff; font-size: 14px;">${f.name}</strong>
+                    <div style="font-size: 11px; color: #fbbf24;">${f.rating || '4.9 ★'}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="verified-shield-badge"><i class="fa-solid fa-shield-check"></i> ${f.verifiedId || 'KISAN-PB-4921'}</span></td>
+              <td><strong style="color: #38bdf8;">+91 ${f.phone}</strong></td>
+              <td><span style="font-size: 12px; color: var(--text-light);">${f.farmAddress || f.location}</span></td>
+              <td>
+                <div style="max-width: 280px; display: flex; flex-wrap: wrap;">
+                  ${cropPills}
+                </div>
+              </td>
+              <td><strong style="color: #38bdf8; font-size: 13px;">${(f.totalStockKg || 0).toLocaleString('en-IN')} Kg</strong></td>
+              <td><strong style="color: #fbbf24; font-size: 13px;">₹${(f.totalValuationRupees || 0).toLocaleString('en-IN')}</strong></td>
+              <td>
+                <button class="btn-inspect-farmer" onclick="openFarmerHoldingModal('${f.phone}')">
+                  <i class="fa-solid fa-list-check"></i> Inspect (${(f.crops || []).length} Crops)
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    // Open Complete Farmer Holdings & Produce Inspection Modal
+    function openFarmerHoldingModal(phone) {
+      const farmer = allFarmersList.find(f => f.phone === phone);
+      if (!farmer) return;
+
+      const modalBody = document.getElementById('farmerHoldingsModalBody');
+      const cropsList = farmer.crops || [];
+
+      modalBody.innerHTML = `
+        <!-- Top Profile Row -->
+        <div style="display: flex; gap: 18px; align-items: center; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+          <img src="${farmer.avatar || 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=300&q=80'}" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);" alt="${farmer.name}">
+          <div style="flex: 1;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+              <h2 style="font-size: 22px; font-weight: 800; color: #fff;">${farmer.name}</h2>
+              <span class="verified-shield-badge"><i class="fa-solid fa-shield-check"></i> ${farmer.verifiedId}</span>
+              <span style="font-size: 13px; color: #fbbf24;">${farmer.rating || '4.9 ★'}</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 6px;">
+              <i class="fa-solid fa-location-dot" style="color: #10b981;"></i> ${farmer.farmAddress || farmer.location}
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 12px; color: #a7f3d0; flex-wrap: wrap;">
+              <span><i class="fa-solid fa-phone"></i> Phone: <strong>+91 ${farmer.phone}</strong></span>
+              <span><i class="fa-solid fa-building-columns"></i> DBT Account: <strong>${farmer.dbtBankLinked}</strong></span>
+              <span><i class="fa-solid fa-id-card"></i> Kisan Card: <strong>${farmer.kisanCardId || 'KCC Verified'}</strong></span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="tel:${farmer.phone}" class="btn-inspect-farmer" style="text-decoration: none; justify-content: center; background: #10b981; color: #032b17; padding: 8px 14px;">
+              <i class="fa-solid fa-phone"></i> Call Farmer
+            </a>
+            <a href="https://wa.me/91${farmer.phone}" target="_blank" class="btn-inspect-farmer" style="text-decoration: none; justify-content: center; background: #25D366; color: #fff; border-color: #25D366; padding: 8px 14px;">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Summary Stat Cards -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #34d399;">${cropsList.length} Items</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Crops Producing</div>
+          </div>
+          <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #38bdf8;">${(farmer.totalStockKg || 0).toLocaleString('en-IN')} Kg</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Total Harvest Selling</div>
+          </div>
+          <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #fbbf24;">₹${(farmer.totalValuationRupees || 0).toLocaleString('en-IN')}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Live Holdings Valuation</div>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #fca5a5;">${farmer.seasonSalesTotal || '₹1,84,500'}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Direct Season Sales</div>
+          </div>
+        </div>
+
+        <!-- Full Item-by-Item Produce Breakdown Table -->
+        <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-list-check" style="color: #34d399;"></i> All Vegetables, Fruits & Crops Currently Selling (${cropsList.length})
+        </h4>
+
+        ${cropsList.length === 0 ? `
+          <div style="color: var(--text-muted); padding: 20px; text-align: center; background: rgba(0,0,0,0.3); border-radius: 12px;">
+            This farmer has not uploaded active crop listings yet.
+          </div>
+        ` : `
+          <div style="overflow-x: auto; background: rgba(0,0,0,0.35); border-radius: 12px; border: 1px solid var(--glass-border);">
+            <table class="custom-table" style="margin: 0;">
+              <thead>
+                <tr>
+                  <th>Produce Item</th>
+                  <th>Category & Quality</th>
+                  <th>Stock Selling</th>
+                  <th>Asking Farm Price</th>
+                  <th>Supermarket Comparison</th>
+                  <th>Holdings Valuation</th>
+                  <th>Trading Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${cropsList.map(c => `
+                  <tr>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="${c.photo}" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--primary);" alt="${c.name}">
+                        <div>
+                          <strong style="font-size: 14px; color: #fff;">${c.icon || '🌾'} ${c.name}</strong>
+                          <div style="font-size: 11px; color: var(--text-muted);">${c.dateAdded || 'Fresh Harvest'}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span style="display: block; font-weight: 700; color: #e2e8f0;">${c.category}</span>
+                      <span style="font-size: 11px; color: #34d399;">${c.quality || 'Grade-A Fresh'}</span>
+                    </td>
+                    <td>
+                      <strong style="color: #38bdf8; font-size: 14px;">${(c.stockAvailableKg || 0).toLocaleString('en-IN')} Kg</strong>
+                      <div style="font-size: 10px; color: var(--text-muted);">Initial: ${(c.initialStockKg || c.stockAvailableKg || 0).toLocaleString('en-IN')} Kg</div>
+                    </td>
+                    <td><strong style="color: #34d399; font-size: 14px;">₹${c.farmPricePerKg} / Kg</strong></td>
+                    <td>
+                      <span style="color: #f87171; text-decoration: line-through;">₹${c.retailMarketPricePerKg}/Kg</span>
+                      <div style="font-size: 11px; color: #fbbf24;">${c.buyerDiscount || 'Direct Farm Savings'}</div>
+                    </td>
+                    <td><strong style="color: #fbbf24; font-size: 15px;">₹${((c.stockAvailableKg || 0) * (c.farmPricePerKg || 0)).toLocaleString('en-IN')}</strong></td>
+                    <td><span class="verified-shield-badge"><i class="fa-solid fa-circle-check"></i> Live for Sale</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+
+      document.getElementById('farmerHoldingsModal').classList.add('open');
+    }
+
+    function closeFarmerHoldingsModal() {
+      document.getElementById('farmerHoldingsModal').classList.remove('open');
+    }
+
+    async function loadAdminBuyers() {
+      const tbody = document.getElementById('adminBuyersTableBody');
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #a7f3d0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading buyers directory and purchase records...</td></tr>';
+
+      try {
+        const res = await fetch('/api/admin/buyers');
+        const data = await res.json();
+        if (data.success && data.buyers) {
+          allBuyersList = data.buyers;
+          tbody.innerHTML = '';
+          data.buyers.forEach(b => {
+            const items = b.itemsSummary || [];
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <img src="${b.avatar || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80'}" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8;" alt="${b.name}">
+                  <div>
+                    <strong style="color: #fff; font-size: 14px;">${b.name}</strong>
+                    <div style="font-size: 11px; color: var(--text-muted);">${b.location || 'Local Buyer'}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="verified-buyer-badge"><i class="fa-solid fa-circle-check"></i> ${b.verifiedId || 'BYR-VERIFIED'}</span>
+                <div style="font-size: 12px; color: #bae6fd; font-weight: 600; margin-top: 4px;">+91 ${b.phone}</div>
+              </td>
+              <td>
+                <span style="font-size: 12px; color: var(--text-light); max-width: 220px; display: inline-block;">
+                  <i class="fa-solid fa-location-dot" style="color: #38bdf8;"></i> ${b.deliveryAddress || b.location}
+                </span>
+              </td>
+              <td>
+                <div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 260px;">
+                  ${items.length === 0 ? '<span style="color: var(--text-muted); font-size: 11px;">No active orders yet</span>' : 
+                    items.map(item => `
+                      <span class="badge-item-bought">
+                        ${item.icon} ${item.name}: <strong>${item.totalQty} ${item.unit}</strong>
+                      </span>
+                    `).join('')}
+                </div>
+              </td>
+              <td>
+                <strong style="color: #fff; font-size: 14px;">${b.ordersCount || 0} Orders</strong>
+                <div style="font-size: 11px; color: #38bdf8; font-weight: 700;">₹${(b.totalSpent || 0).toLocaleString('en-IN')} Total</div>
+              </td>
+              <td>
+                <strong style="color: #34d399; font-size: 14px;">₹${(b.totalSaved || 0).toLocaleString('en-IN')}</strong>
+                <div style="font-size: 10px; color: var(--text-muted);">Direct Farm Savings</div>
+              </td>
+              <td>
+                <button class="btn-inspect-buyer" onclick="openBuyerInspectionModal('${b.phone}')">
+                  <i class="fa-solid fa-magnifying-glass"></i> Inspect What They Buy
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    // Inspect What A Specific Buyer Bought (Modal View)
+    function openBuyerInspectionModal(phone) {
+      const buyer = allBuyersList.find(b => b.phone === phone);
+      if (!buyer) return;
+
+      const modalBody = document.getElementById('buyerInspectionModalBody');
+      const orders = buyer.orders || [];
+      const itemsList = buyer.itemsSummary || [];
+
+      modalBody.innerHTML = `
+        <!-- Top Buyer Profile Banner -->
+        <div style="display: flex; gap: 18px; align-items: center; background: rgba(0,0,0,0.45); border: 1px solid var(--glass-border); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+          <img src="${buyer.avatar || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80'}" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8;" alt="${buyer.name}">
+          <div style="flex: 1;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+              <h2 style="font-size: 22px; font-weight: 800; color: #fff;">${buyer.name}</h2>
+              <span class="verified-buyer-badge"><i class="fa-solid fa-circle-check"></i> ${buyer.verifiedId || 'BYR-DEL-4912'}</span>
+              <span style="font-size: 12px; color: #34d399; background: rgba(16,185,129,0.15); padding: 3px 8px; border-radius: 10px;">KYC Verified Citizen</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 6px;">
+              <i class="fa-solid fa-location-dot" style="color: #38bdf8;"></i> Home Delivery: <strong>${buyer.deliveryAddress || buyer.location}</strong>
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 12px; color: #bae6fd; flex-wrap: wrap;">
+              <span><i class="fa-solid fa-phone"></i> Mobile: <strong>+91 ${buyer.phone}</strong></span>
+              <span><i class="fa-solid fa-wallet"></i> Preferred Payment: <strong>COD & UPI Direct</strong></span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="tel:${buyer.phone}" class="btn-inspect-buyer" style="text-decoration: none; justify-content: center; background: #38bdf8; color: #032b17; padding: 8px 14px;">
+              <i class="fa-solid fa-phone"></i> Call Buyer
+            </a>
+            <a href="https://wa.me/91${buyer.phone}" target="_blank" class="btn-inspect-buyer" style="text-decoration: none; justify-content: center; background: #25D366; color: #fff; border-color: #25D366; padding: 8px 14px;">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Purchase Summary Analytics Cards -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+          <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #38bdf8;">${itemsList.length} Items</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Unique Produce Bought</div>
+          </div>
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #34d399;">${buyer.totalQuantityKg || 0} Kg</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Total Harvest Received</div>
+          </div>
+          <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #fbbf24;">₹${(buyer.totalSpent || 0).toLocaleString('en-IN')}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Total Paid Direct to Farmers</div>
+          </div>
+          <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 22px; font-weight: 800; color: #4ade80;">₹${(buyer.totalSaved || 0).toLocaleString('en-IN')}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Supermarket Savings Delivered</div>
+          </div>
+        </div>
+
+        <!-- Full Itemized Table of Everything This Buyer Bought -->
+        <h4 style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-list-check" style="color: #38bdf8;"></i> All Vegetables & Produce Items Purchased by ${buyer.name} (${orders.length})
+        </h4>
+
+        ${orders.length === 0 ? `
+          <div style="color: var(--text-muted); padding: 24px; text-align: center; background: rgba(0,0,0,0.3); border-radius: 12px;">
+            This buyer has not placed orders yet.
+          </div>
+        ` : `
+          <div style="overflow-x: auto; background: rgba(0,0,0,0.35); border-radius: 12px; border: 1px solid var(--glass-border);">
+            <table class="custom-table" style="margin: 0;">
+              <thead>
+                <tr>
+                  <th>Produce Item</th>
+                  <th>Sold by Farmer</th>
+                  <th>Quantity</th>
+                  <th>Price Paid</th>
+                  <th>Store Price</th>
+                  <th>Total Amount</th>
+                  <th>Saved Direct</th>
+                  <th>Payment Method</th>
+                  <th>Delivery Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${orders.map(o => `
+                  <tr>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="${o.cropPhoto || 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=300&q=80'}" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1.5px solid #38bdf8;" alt="${o.cropName}">
+                        <div>
+                          <strong style="font-size: 13px; color: #fff;">${o.cropIcon || '🌾'} ${o.cropName}</strong>
+                          <div style="font-size: 10.5px; color: var(--text-muted);">${o.date || 'Today'}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <strong style="color: #34d399; font-size: 13px;">${o.farmerName}</strong>
+                      <div style="font-size: 11px; color: var(--text-muted);">${o.farmAddress || o.farmerPhone}</div>
+                    </td>
+                    <td><strong style="color: #38bdf8; font-size: 14px;">${o.quantityKg} ${o.unit || 'Kg'}</strong></td>
+                    <td><strong style="color: #fff; font-size: 13px;">₹${o.pricePerKg} / ${o.unit || 'Kg'}</strong></td>
+                    <td><span style="color: #f87171; text-decoration: line-through; font-size: 12px;">₹${o.retailPricePerKg || Math.round(o.pricePerKg * 1.8)} / ${o.unit || 'Kg'}</span></td>
+                    <td><strong style="color: #fbbf24; font-size: 14px;">₹${(o.totalPrice || 0).toLocaleString('en-IN')}</strong></td>
+                    <td><strong style="color: #34d399; font-size: 13px;">₹${(o.retailPriceSaved || 0).toLocaleString('en-IN')}</strong></td>
+                    <td>
+                      <span style="display: block; font-size: 11px; font-weight: 600; color: #bae6fd;">${o.paymentMethod}</span>
+                      <span style="font-size: 10px; color: #34d399;">${o.paymentStatus || 'Verified'}</span>
+                    </td>
+                    <td><span class="verified-buyer-badge"><i class="fa-solid fa-truck"></i> ${o.status || 'Confirmed'}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+
+      document.getElementById('buyerInspectionModal').classList.add('open');
+    }
+
+    function closeBuyerInspectionModal() {
+      document.getElementById('buyerInspectionModal').classList.remove('open');
+    }
+
+    async function loadAdminInventory() {
+      const tbody = document.getElementById('adminInventoryTableBody');
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #a7f3d0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading inventory...</td></tr>';
+
+      try {
+        const res = await fetch('/api/crops');
+        const data = await res.json();
+        if (data.success && data.crops) {
+          tbody.innerHTML = '';
+          data.crops.forEach(crop => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <img src="${crop.photo}" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover;" alt="${crop.name}">
+                  <strong>${crop.name}</strong>
+                </div>
+              </td>
+              <td><span style="font-size: 11px;">${crop.farmerName} • ${crop.farmAddress || crop.location}</span></td>
+              <td><span style="color: #38bdf8; font-weight: 600;">${crop.farmerContact || crop.farmerPhone}</span></td>
+              <td><strong>${crop.stockAvailableKg} ${crop.unit || 'Kg'}</strong></td>
+              <td><strong style="color: #34d399;">₹${crop.farmPricePerKg}/Kg</strong></td>
+              <td><span style="color: #f87171; text-decoration: line-through;">₹${crop.retailMarketPricePerKg}/Kg</span></td>
+              <td><span style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 3px 8px; border-radius: 10px; font-size: 11px;">Active Live</span></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadAdminRegulationTable() {
+      const tbody = document.getElementById('adminPriceRegulationTableBody');
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #a7f3d0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading price benchmarks...</td></tr>';
+
+      try {
+        const res = await fetch('/api/market/reference-prices');
+        const data = await res.json();
+        if (data.success && data.prices) {
+          tbody.innerHTML = '';
+          data.prices.forEach(item => {
+            const tr = document.createElement('tr');
+            const diff = Math.round(((item.retailMarketPrice - item.recommendedFarmPrice) / item.retailMarketPrice) * 100);
+
+            tr.innerHTML = `
+              <td><strong>${item.icon || '🌾'} ${item.name}</strong></td>
+              <td>${item.category}</td>
+              <td><strong style="color: #fbbf24;">₹${item.mandiMspPrice}/Kg</strong></td>
+              <td><strong style="color: #34d399;">₹${item.recommendedFarmPrice}/Kg</strong></td>
+              <td><span style="color: #f87171; text-decoration: line-through;">₹${item.retailMarketPrice}/Kg</span></td>
+              <td><strong style="color: #34d399;">${diff}% Buyer Discount</strong></td>
+              <td><span style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 3px 8px; border-radius: 10px; font-size: 11px;">✓ MSP Compliant</span></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    let verifyFilterMode = 'all';
+    let verificationUsersCache = [];
+
+    function setVerifyFilter(mode, btn) {
+      verifyFilterMode = mode;
+      const bar = document.getElementById('adminVerificationSection');
+      if (bar) {
+        bar.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      loadVerificationDirectory();
+    }
+
+    async function loadVerificationDirectory() {
+      const grid = document.getElementById('adminVerificationGrid');
+      const badge = document.getElementById('pendingVerifyBadge');
+      const q = (document.getElementById('adminVerifySearchInput')?.value || '').trim();
+      if (!grid) return;
+
+      try {
+        const [fRes, bRes] = await Promise.all([
+          fetch(`/api/admin/farmers?q=${encodeURIComponent(q)}`),
+          fetch(`/api/admin/buyers?q=${encodeURIComponent(q)}`)
+        ]);
+        const fData = await fRes.json();
+        const bData = await bRes.json();
+
+        const farmers = (fData.farmers || []).map(u => ({ ...u, role: 'farmer' }));
+        const buyers = (bData.buyers || []).map(u => ({ ...u, role: 'buyer' }));
+        let combined = [...farmers, ...buyers];
+        verificationUsersCache = combined;
+
+        const pendingCount = combined.filter(u => u.approvalStatus === 'pending').length;
+        if (badge) badge.textContent = `${pendingCount} Pending`;
+
+        if (verifyFilterMode === 'pending') {
+          combined = combined.filter(u => u.approvalStatus === 'pending');
+        } else if (verifyFilterMode === 'farmer') {
+          combined = combined.filter(u => u.role === 'farmer');
+        } else if (verifyFilterMode === 'buyer') {
+          combined = combined.filter(u => u.role === 'buyer');
+        }
+
+        // Sort pending users first so admin sees authorization requests immediately
+        combined.sort((a, b) => (a.approvalStatus === 'pending' ? -1 : 1) - (b.approvalStatus === 'pending' ? -1 : 1));
+
+        grid.innerHTML = '';
+        if (!combined.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1; padding:18px; color:#94a3b8; font-size:13px;">No farmers or consumers matched your search query.</div>';
+          return;
+        }
+
+        combined.forEach(u => {
+          const isPending = u.approvalStatus === 'pending';
+          const isApproved = u.approvalStatus === 'approved' || (u.verified && u.approvalStatus !== 'rejected');
+          const statusColor = isApproved ? '#34d399' : (isPending ? '#fbbf24' : '#f87171');
+          const statusText = isApproved ? '✅ Authorized' : (isPending ? '⏳ Pending Approval' : '❌ Rejected');
+          const rolePill = u.role === 'farmer' ? '🚜 Farmer' : '🛒 Consumer / Buyer';
+          const landPreview = u.role === 'farmer'
+            ? `<div style="font-size:11.5px; color:#a7f3d0;">📜 Land Survey: <strong>${u.landSurveyNo || 'Sy. No. Verified'}</strong> • ${u.landAreaAcres || '2.5 Acres'}</div>`
+            : `<div style="font-size:11.5px; color:#bae6fd;">🪪 ID Proof: <strong>${u.idProofType || 'Aadhaar & Address KYC'}</strong></div>`;
+
+          const card = document.createElement('div');
+          card.style.cssText = `background:rgba(255,255,255,0.04); border:1px solid ${isPending ? 'rgba(251,191,36,0.55)' : 'rgba(255,255,255,0.12)'}; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; cursor:pointer; transition:all 0.2s;`;
+          card.onclick = () => openUserVerificationModal(u.phone);
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img src="${u.avatar || 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=100&q=80'}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #34d399;" alt="${u.name}">
+                <div>
+                  <div style="font-size:14.5px; font-weight:700; color:#fff;">${u.name}</div>
+                  <div style="font-size:11.5px; color:#94a3b8;">${rolePill} • ${u.verifiedId || u.id}</div>
+                </div>
+              </div>
+              <span style="font-size:11px; font-weight:700; color:${statusColor}; background:rgba(0,0,0,0.35); padding:3px 9px; border-radius:999px; border:1px solid ${statusColor}55; white-space:nowrap;">${statusText}</span>
+            </div>
+            <div style="font-size:12px; color:#cbd5e1;">📞 +91 ${u.phone} • 📍 ${u.location || 'Local Area'}</div>
+            ${landPreview}
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <button type="button" onclick="event.stopPropagation(); openUserVerificationModal('${u.phone}')" style="flex:1.2; background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.45); color:#38bdf8; padding:6px 8px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">👁️ Inspect Profile & Docs</button>
+              <button type="button" onclick="event.stopPropagation(); authorizeUser('${u.phone}', 'approve')" style="flex:1; background:linear-gradient(135deg,#10b981,#059669); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">✓ Approve</button>
+              <button type="button" onclick="event.stopPropagation(); authorizeUser('${u.phone}', 'reject')" style="flex:0.8; background:rgba(239,68,68,0.18); border:1px solid rgba(248,113,113,0.45); color:#fca5a5; padding:6px 8px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">✕ Reject</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function openUserVerificationModal(phone) {
+      const u = verificationUsersCache.find(item => item.phone === phone);
+      if (!u) return;
+      const body = document.getElementById('userVerificationModalBody');
+      const isApproved = u.approvalStatus === 'approved' || (u.verified && u.approvalStatus !== 'rejected');
+      const isPending = u.approvalStatus === 'pending';
+      const statusBadge = isApproved
+        ? '<span style="color:#34d399;font-weight:700;">✅ Authorized & Verified</span>'
+        : (isPending ? '<span style="color:#fbbf24;font-weight:700;">⏳ Pending APMC Admin Approval</span>' : '<span style="color:#f87171;font-weight:700;">❌ Rejected / Suspended</span>');
+
+      const docPreviewImg = u.landDocImage
+        ? `<img src="${u.landDocImage}" style="width:100%; max-height:220px; object-fit:cover; border-radius:10px; border:1px solid rgba(52,211,153,0.4); margin-top:8px;" alt="Land Document">`
+        : `<div style="margin-top:8px; padding:12px; background:rgba(16,185,129,0.08); border:1px dashed rgba(52,211,153,0.4); border-radius:10px; font-size:12px; color:#a7f3d0;">📜 Digital Land Passbook / e-RTC Record Reference Verified (${u.landSurveyNo || u.verifiedId})</div>`;
+
+      const landBlock = u.role === 'farmer' ? `
+        <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(52,211,153,0.35); border-radius:14px; padding:14px; margin-bottom:16px;">
+          <h4 style="font-size:13px; color:#34d399; font-weight:800; margin-bottom:10px; text-transform:uppercase;">
+            <i class="fa-solid fa-file-contract"></i> Farmer Land Records (RTC / Pahani) & DBT Bank KYC
+          </h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12.5px;">
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">Land Survey / RTC No.</span><strong style="color:#fff;">${u.landSurveyNo || 'Sy. No. 142/2B (Bhoomi Verified)'}</strong></div>
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">Farm Area</span><strong style="color:#fbbf24;">${u.landAreaAcres || '3.5 Acres (Irrigated)'}</strong></div>
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">Kisan Credit Card ID</span><strong style="color:#fff;">${u.kisanCardId || 'KCC-IN-4410'}</strong></div>
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">Aadhaar KYC</span><strong style="color:#fff;">${u.aadhaarMasked || 'XXXX-XXXX-' + u.phone.slice(-4)}</strong></div>
+            <div style="grid-column:1/-1;"><span style="color:#94a3b8;font-size:11px;display:block;">DBT Linked Bank Account</span><strong style="color:#38bdf8;">${u.dbtBankLinked || 'SBI Direct DBT'}</strong></div>
+            <div style="grid-column:1/-1;"><span style="color:#94a3b8;font-size:11px;display:block;">Submitted Document Type</span><strong style="color:#fff;">${u.landDocType || 'Bhoomi e-RTC / Land Ownership Document'}</strong>${docPreviewImg}</div>
+          </div>
+        </div>
+      ` : `
+        <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.35); border-radius:14px; padding:14px; margin-bottom:16px;">
+          <h4 style="font-size:13px; color:#38bdf8; font-weight:800; margin-bottom:10px; text-transform:uppercase;">
+            <i class="fa-solid fa-id-card"></i> Consumer / Buyer Identity & Delivery KYC
+          </h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12.5px;">
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">ID Proof Type</span><strong style="color:#fff;">${u.idProofType || 'Aadhaar & Address Verification KYC'}</strong></div>
+            <div><span style="color:#94a3b8;font-size:11px;display:block;">Aadhaar Masked</span><strong style="color:#fff;">${u.aadhaarMasked || 'XXXX-XXXX-' + u.phone.slice(-4)}</strong></div>
+            <div style="grid-column:1/-1;"><span style="color:#94a3b8;font-size:11px;display:block;">Registered Delivery Address</span><strong style="color:#fff;">${u.deliveryAddress || u.location}</strong></div>
+          </div>
+        </div>
+      `;
+
+      body.innerHTML = `
+        <div style="display:flex; gap:16px; align-items:center; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:16px; margin-bottom:16px;">
+          <img src="${u.avatar || 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=200&q=80'}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2.5px solid #34d399;" alt="${u.name}">
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-size:19px; color:#fff; font-weight:800;">${u.name}</h3>
+              ${statusBadge}
+            </div>
+            <div style="font-size:12.5px; color:#cbd5e1; margin-top:4px;">📞 +91 ${u.phone} • 🪪 ${u.verifiedId || u.id}</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">📍 ${u.farmAddress || u.deliveryAddress || u.location}</div>
+          </div>
+        </div>
+
+        ${landBlock}
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" onclick="authorizeUser('${u.phone}', 'approve'); closeUserVerificationModal();" style="flex:1; background:linear-gradient(135deg,#10b981,#059669); border:none; color:#fff; padding:11px 16px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer;">✓ Approve & Authorize Account</button>
+          <button type="button" onclick="authorizeUser('${u.phone}', 'reject'); closeUserVerificationModal();" style="flex:1; background:rgba(239,68,68,0.2); border:1px solid rgba(248,113,113,0.5); color:#fca5a5; padding:11px 16px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer;">✕ Reject / Suspend</button>
+        </div>
+      `;
+
+      document.getElementById('userVerificationModal').classList.add('open');
+    }
+
+    function closeUserVerificationModal() {
+      document.getElementById('userVerificationModal').classList.remove('open');
+    }
+
+    async function authorizeUser(phone, action) {
+      try {
+        const res = await fetch('/api/admin/users/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, action })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message);
+          loadVerificationDirectory();
+          loadAdminFarmers();
+          loadAdminBuyers();
+        } else {
+          showToast(data.error || 'Failed to update authorization');
+        }
+      } catch (e) {
+        showToast('Error updating user authorization');
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('krishiUser');
+      window.location.href = '/login.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAdminSession();
+    });
+  </script>
+  <script src="/i18n.js"></script>
+  <script src="/mandi-map.js"></script>
+  <script src="/chatbot.js"></script>
+</body>
+</html>

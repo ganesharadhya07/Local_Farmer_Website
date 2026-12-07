@@ -1,0 +1,22 @@
+{
+  "name": "local-farmer-app-backend",
+  "version": "1.0.0",
+  "description": "KrishiSetu Backend API Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "farmer",
+    "marketplace",
+    "agriculture",
+    "kisan",
+    "backend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.7.0"
+  }
+}
